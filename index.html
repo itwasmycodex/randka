@@ -31,7 +31,8 @@ body{margin:0;min-height:100%;display:grid;place-items:center;padding:28px max(1
 .toast{position:fixed;z-index:20;top:16px;left:50%;max-width:calc(100% - 32px);padding:10px 20px 12px;border-radius:999px;background:var(--pen);color:#fff;font:700 22px/1.2 Caveat,cursive;text-align:center;box-shadow:0 12px 26px -12px rgba(0,0,0,.6);transform:translateX(-50%);animation:drop .3s ease}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-16px)}}
 .exit{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(42,12,22,.55)}
-.exitcard{position:relative;width:min(380px,100%);padding:30px 24px 22px;border-radius:10px;background:var(--paper);color:var(--pen);color-scheme:light;box-shadow:0 24px 48px -20px rgba(0,0,0,.65);transform:rotate(-1deg)}
+.exitcard{position:relative;width:min(380px,100%);padding:30px 24px 22px;border-radius:10px;background:var(--paper);color:var(--pen);color-scheme:light;box-shadow:0 24px 48px -20px rgba(0,0,0,.65);transform:rotate(-1deg);animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{opacity:0;transform:rotate(-1deg) scale(.82)}}
 .exitT{margin:0 36px 18px 0;font:700 34px/1.1 Caveat,cursive;text-wrap:balance}
 @keyframes shake{25%{transform:rotate(-5deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
 @keyframes hop{50%{transform:translateY(-10px)}}
@@ -331,7 +332,8 @@ function dodge(){
 
 function shake(){
   if(reduce.matches)return;
-  bear.classList.remove('shake');void bear.offsetWidth;bear.classList.add('shake');
+  // The bear is an <svg>, which has no offsetWidth: getBoundingClientRect forces the restyle so the animation replays.
+  bear.classList.remove('shake');bear.getBoundingClientRect();bear.classList.add('shake');
 }
 
 function attempt(){
@@ -475,18 +477,20 @@ addEventListener('resize',()=>{if(raf)fit();});
 addEventListener('hashchange',setName);
 
 // Playful "don't go" nudges while she hasn't sent an answer. Every one of them can be dismissed.
-const TITLE=document.title,AWAY_TITLE='Wróć… miś czeka',AWAY_MIN_MS=1500,EXIT_COOLDOWN_MS=8000,TOAST_MS=3500,HOP_MS=1600;
+const TITLE=document.title,AWAY_TITLE='Wróć… miś czeka',AWAY_MIN_MS=1000,EXIT_COOLDOWN_MS=1500,EXIT_EDGE_PX=10,TOAST_MS=3500,HOP_MS=1600;
 const EXIT_LINES=['Wychodzisz? Miś będzie płakał.','Serio? Zostało tylko jedno kliknięcie.','Ostatnia szansa. Miś już ociera łzy.','Dobra, to naprawdę ostatni raz. Prawie.'];
 const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
 const pending=()=>!st.sent;
-let hiddenAt=0,lastExit=-EXIT_COOLDOWN_MS,exitN=0,toastT=0;
+let hiddenAt=0,lastExit=-EXIT_COOLDOWN_MS,exitN=0,toastT=0,hopT=0;
 function toast(text){
-  const t=$('toast');t.textContent=text;t.hidden=false;
+  const t=$('toast');t.textContent=text;
+  t.hidden=true;void t.offsetWidth;t.hidden=false; // replay the drop-in even if it is still showing
   clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},TOAST_MS);
 }
 function hop(){
   if(reduce.matches)return;
-  bear.classList.add('hop');setTimeout(()=>bear.classList.remove('hop'),HOP_MS);
+  bear.classList.remove('hop');bear.getBoundingClientRect();bear.classList.add('hop');
+  clearTimeout(hopT);hopT=setTimeout(()=>bear.classList.remove('hop'),HOP_MS);
 }
 document.addEventListener('visibilitychange',()=>{
   if(!pending()){document.title=TITLE;return;}
@@ -499,12 +503,12 @@ document.addEventListener('visibilitychange',()=>{
 });
 function closeExit(){if($('exit').hidden)return;$('exit').hidden=true;render();}
 document.addEventListener('mouseout',e=>{
-  if(e.relatedTarget||e.clientY>0||!finePointer.matches||!pending()||!$('exit').hidden)return;
+  if(e.relatedTarget||e.clientY>EXIT_EDGE_PX||!finePointer.matches||!pending()||!$('exit').hidden)return;
   const now=performance.now();
   if(now-lastExit<EXIT_COOLDOWN_MS)return;
   lastExit=now;
   $('exitT').textContent=EXIT_LINES[exitN%EXIT_LINES.length];exitN++;
-  $('exit').hidden=false;bear.dataset.mood='cry';$('stay').focus();
+  $('exit').hidden=false;bear.dataset.mood='cry';shake();$('stay').focus();
 });
 $('stay').addEventListener('click',()=>{closeExit();(st.yes?$('send'):yes).focus();});
 $('later').addEventListener('click',closeExit);
