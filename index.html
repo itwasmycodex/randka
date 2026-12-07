@@ -27,7 +27,12 @@ body{margin:0;min-height:100%;display:grid;place-items:center;padding:28px max(1
 .bear .x{display:none}
 .bear[data-mood=happy] .happy,.bear[data-mood=worry] .worry,.bear[data-mood=sad] .sad,.bear[data-mood=cry] .cry,.bear[data-mood=joy] .joy{display:inline}
 .bear.shake{animation:shake .45s ease}
-.bear[data-mood=joy]{animation:hop .5s ease 3}
+.bear[data-mood=joy],.bear.hop{animation:hop .5s ease 3}
+.toast{position:fixed;z-index:20;top:16px;left:50%;max-width:calc(100% - 32px);padding:10px 20px 12px;border-radius:999px;background:var(--pen);color:#fff;font:700 22px/1.2 Caveat,cursive;text-align:center;box-shadow:0 12px 26px -12px rgba(0,0,0,.6);transform:translateX(-50%);animation:drop .3s ease}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-16px)}}
+.exit{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(42,12,22,.55)}
+.exitcard{position:relative;width:min(380px,100%);padding:30px 24px 22px;border-radius:10px;background:var(--paper);color:var(--pen);color-scheme:light;box-shadow:0 24px 48px -20px rgba(0,0,0,.65);transform:rotate(-1deg)}
+.exitT{margin:0 36px 18px 0;font:700 34px/1.1 Caveat,cursive;text-wrap:balance}
 @keyframes shake{25%{transform:rotate(-5deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
 @keyframes hop{50%{transform:translateY(-10px)}}
 .paws{position:absolute;z-index:2;top:calc(var(--bw)*.57);left:50%;width:var(--bw);height:calc(var(--bw)*.17);margin-left:calc(var(--bw)/-2);pointer-events:none}
@@ -229,6 +234,17 @@ textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px s
     <p class="prev" id="preview" hidden>Podgląd: e-mail nie został wysłany, bo strona nie ma jeszcze adresu skryptu (ENDPOINT).</p>
   </section>
 </main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="exit" id="exit" hidden>
+  <div class="exitcard" role="dialog" aria-modal="true" aria-labelledby="exitT">
+    <svg class="doodle" aria-hidden="true"><use href="#dh"/></svg>
+    <p class="exitT" id="exitT">Wychodzisz? Miś będzie płakał.</p>
+    <div class="row">
+      <button type="button" class="send" id="stay">Zostaję</button>
+      <button type="button" class="ghost" id="later">Pomyślę</button>
+    </div>
+  </div>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script>
 {
@@ -457,6 +473,44 @@ $('again').addEventListener('click',()=>{
 });
 addEventListener('resize',()=>{if(raf)fit();});
 addEventListener('hashchange',setName);
+
+// Playful "don't go" nudges while she hasn't sent an answer. Every one of them can be dismissed.
+const TITLE=document.title,AWAY_TITLE='Wróć… miś czeka',AWAY_MIN_MS=1500,EXIT_COOLDOWN_MS=8000,TOAST_MS=3500,HOP_MS=1600;
+const EXIT_LINES=['Wychodzisz? Miś będzie płakał.','Serio? Zostało tylko jedno kliknięcie.','Ostatnia szansa. Miś już ociera łzy.','Dobra, to naprawdę ostatni raz. Prawie.'];
+const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+const pending=()=>!st.sent;
+let hiddenAt=0,lastExit=-EXIT_COOLDOWN_MS,exitN=0,toastT=0;
+function toast(text){
+  const t=$('toast');t.textContent=text;t.hidden=false;
+  clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},TOAST_MS);
+}
+function hop(){
+  if(reduce.matches)return;
+  bear.classList.add('hop');setTimeout(()=>bear.classList.remove('hop'),HOP_MS);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!pending()){document.title=TITLE;return;}
+  if(document.hidden){hiddenAt=Date.now();document.title=AWAY_TITLE;return;}
+  document.title=TITLE;
+  if(hiddenAt&&Date.now()-hiddenAt>AWAY_MIN_MS){
+    toast(st.yes?'Wróciłaś! Dokończ wybór, miś czeka.':'Wróciłaś! Miś wiedział, że wrócisz.');hop();
+  }
+  hiddenAt=0;
+});
+function closeExit(){if($('exit').hidden)return;$('exit').hidden=true;render();}
+document.addEventListener('mouseout',e=>{
+  if(e.relatedTarget||e.clientY>0||!finePointer.matches||!pending()||!$('exit').hidden)return;
+  const now=performance.now();
+  if(now-lastExit<EXIT_COOLDOWN_MS)return;
+  lastExit=now;
+  $('exitT').textContent=EXIT_LINES[exitN%EXIT_LINES.length];exitN++;
+  $('exit').hidden=false;bear.dataset.mood='cry';$('stay').focus();
+});
+$('stay').addEventListener('click',()=>{closeExit();(st.yes?$('send'):yes).focus();});
+$('later').addEventListener('click',closeExit);
+$('exit').addEventListener('click',e=>{if(e.target===$('exit'))closeExit();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExit();});
+addEventListener('beforeunload',e=>{if(pending()){e.preventDefault();e.returnValue=true;}});
 
 function start(d){
   if(d&&typeof d==='object'){
