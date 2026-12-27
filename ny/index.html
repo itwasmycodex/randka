@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy New Year!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: friendly, playful, New Year's Eve
+   IDEA the folded note passed in class, sent as a New Year card: "Popmundo date? Yes / No"
+   PICTURE a ginger loaf-cat peeking over a lined notebook note, its face reacting to every No
+   COLOUR snowy night blue, notebook white, Christmas red accent, gold sparkles
+   TYPE Caveat (handwriting) + Nunito
+   LAYOUT one object on one screen; on a phone the note fills the width, cat on top */
+:root{--bg:#0f1b3d;--glow:#2a4285;--paper:#fffdf9;--rule:#d7e4f4;--margin:#f3a0ae;--pen:#1f2a5c;--soft:#5d668c;--edge:#b9c3dc;--red:#d8334a;--red2:#a81f35;--gold:#f6c453;--green:#2f8f5b;--honey:#f0a04b;--honey2:#d9822b;--honey3:#fbc98a;--snout:#fff3e3;--brown:#2e1a10}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;display:grid;place-items:center;align-content:center;row-gap:30px;padding:20px max(16px,4vw) 28px;color:var(--pen);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='18' r='1.6' fill-opacity='.7'/%3E%3Ccircle cx='58' cy='40' r='2.2' fill-opacity='.45'/%3E%3Ccircle cx='80' cy='10' r='1.2' fill-opacity='.6'/%3E%3Ccircle cx='34' cy='74' r='1.8' fill-opacity='.5'/%3E%3Ccircle cx='86' cy='66' r='1.3' fill-opacity='.7'/%3E%3C/g%3E%3Cpath d='M44 12l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z' fill='%23f6c453' fill-opacity='.55'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 38%,var(--glow),var(--bg) 72%);background-size:96px 96px,100% 100%}
+.scene{--bw:200px;position:relative;width:min(560px,100%)}
+.radio{width:min(560px,100%);padding:4px 10px 10px;border-radius:14px;background:var(--paper);color:var(--pen);box-shadow:0 14px 30px -18px rgba(0,0,0,.7);transform:rotate(.4deg)}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.rtitle{display:flex;align-items:center;gap:6px;margin:0;font:700 22px/1 Caveat,cursive}
+.rtitle svg{flex:none;width:20px;height:20px;color:var(--red)}
+.rnav{display:flex;align-items:center}
+.rbtn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--pen);cursor:pointer}
+.rbtn:hover{background:#eef1f8}
+.rbtn:focus-visible{outline:3px solid var(--pen);outline-offset:1px}
+.rbtn svg{width:22px;height:22px}
+.rnum{min-width:2.6em;text-align:center;font:800 14px/1 Nunito,system-ui,sans-serif;color:var(--soft);font-variant-numeric:tabular-nums}
+.rembed{position:relative;height:80px;border-radius:12px;overflow:hidden;background:#282828}
+.rembed iframe{display:block;border:0}
+.rfall{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif}
+.cat{display:block;width:var(--bw);height:calc(var(--bw)*.85);margin:0 auto calc(var(--bw)*-.18);position:relative;z-index:0;transform-origin:50% 100%}
+.cat .x{display:none}
+.cat[data-mood=happy] .happy,.cat[data-mood=worry] .worry,.cat[data-mood=sad] .sad,.cat[data-mood=cry] .cry,.cat[data-mood=joy] .joy{display:inline}
+.cat.shake{animation:shake .45s ease}
+.cat[data-mood=joy],.cat.hop{animation:hop .5s ease 3}
+.toast{position:fixed;z-index:20;top:16px;left:50%;max-width:calc(100% - 32px);padding:10px 20px 12px;border-radius:999px;background:var(--paper);color:var(--pen);font:700 22px/1.2 Caveat,cursive;text-align:center;box-shadow:0 12px 26px -12px rgba(0,0,0,.6);transform:translateX(-50%);animation:drop .3s ease}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-16px)}}
+.exit{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(6,10,28,.65)}
+.exitcard{position:relative;width:min(380px,100%);padding:30px 24px 22px;border-radius:10px;background:var(--paper);color:var(--pen);box-shadow:0 24px 48px -20px rgba(0,0,0,.65);transform:rotate(-1deg);animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{opacity:0;transform:rotate(-1deg) scale(.82)}}
+.exitT{margin:0 36px 18px 0;font:700 34px/1.1 Caveat,cursive;text-wrap:balance}
+@keyframes shake{25%{transform:rotate(-5deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+@keyframes hop{50%{transform:translateY(-10px)}}
+.paws{position:absolute;z-index:2;top:calc(var(--bw)*.57);left:50%;width:var(--bw);height:calc(var(--bw)*.17);margin-left:calc(var(--bw)/-2);pointer-events:none}
+.note{position:relative;z-index:1;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 47px,var(--margin) 47px 49px,transparent 49px),repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);border-radius:4px 4px 10px 10px;padding:38px 24px 22px 66px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 24px 48px -22px rgba(0,0,0,.7);transform:rotate(-.6deg)}
+.doodle{position:absolute;top:14px;right:16px;width:38px;height:38px;transform:rotate(12deg)}
+.kick{margin:0 44px 2px 0;font:800 14px/1.3 Nunito,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--red2)}
+h1{margin:0 44px 4px 0;font:700 clamp(36px,7vw,52px)/1.02 Caveat,cursive;letter-spacing:-.01em;text-wrap:balance}
+h1:focus{outline:none}
+.sub{margin:0;font:600 24px/1.3 Caveat,cursive;color:var(--soft)}
+.wish{margin:0 0 12px;font:600 24px/1.3 Caveat,cursive;color:var(--pen)}
+.choices{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;min-height:150px;margin:18px 0 6px}
+.choices.loose{min-height:180px;align-items:flex-start}
+.btn{font:700 28px/1 Caveat,cursive;border:0;border-radius:999px;padding:.32em .95em .4em;min-height:44px;cursor:pointer}
+.yes{--g:0;background:var(--red);color:#fff;font-size:min(calc(28px + var(--g) * 1px),15vw);box-shadow:0 4px 0 var(--red2);transition:font-size .25s ease}
+.yes:hover{background:#e6475d}
+.yes:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+.no{--s:1;background:#eef1f8;color:var(--pen);box-shadow:0 4px 0 #c6cde0;white-space:nowrap;transform:scale(var(--s));transform-origin:0 50%;transition:transform .25s ease,left .28s ease,top .28s ease}
+.loose .no{position:absolute;transform-origin:0 0}
+.btn:focus-visible,.send:focus-visible,.ghost:focus-visible,.small:focus-visible,textarea:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.hint{margin:0;min-height:1.4em;font:600 24px/1.3 Caveat,cursive;color:var(--red2)}
+.ps{margin:10px 0 0;font:600 20px/1.3 Caveat,cursive;color:var(--soft)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.lbl{display:block;margin:20px 0 8px;padding:0;font:800 15px/1.3 Nunito,system-ui,sans-serif;color:var(--soft)}
+.opt{position:absolute;opacity:0;width:1px;height:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;min-height:66px;padding:8px 12px;border:2px solid var(--edge);border-radius:14px;background:#fff;font:700 23px/1.05 Caveat,cursive;cursor:pointer;transition:border-color .15s,background-color .15s}
+.card svg{width:44px;height:44px}
+.card:hover,.day:hover,.chip:hover{border-color:var(--pen)}
+.opt:checked+.card,.opt:checked+.chip{border-color:var(--red);background:#fff0f3;box-shadow:0 0 0 2px var(--red)}
+.opt:focus-visible+.card,.opt:focus-visible+.day,.opt:focus-visible+.chip{outline:3px solid var(--pen);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px 8px;border:2px solid var(--edge);border-radius:999px;background:#fff;font:700 23px/1 Caveat,cursive;cursor:pointer}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.day{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;border:2px solid var(--edge);border-radius:14px;background:#fff;cursor:pointer}
+.day b{display:block;font:700 26px/1 Caveat,cursive}
+.day small{display:block;font:700 13px/1.25 Nunito,system-ui,sans-serif;color:var(--soft);white-space:nowrap}
+.box{flex:none;display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--pen);border-radius:4px;background:#fff}
+.box svg{width:24px;height:24px;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.opt:checked+.day{border-color:var(--pen);background:#f4f6fc}
+.opt:checked+.day .box svg{opacity:1;transform:scale(1.2) translate(1px,-2px)}
+textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px solid var(--edge);border-radius:10px;background:#fff;color:var(--pen);font:600 16px/1.4 Nunito,system-ui,sans-serif;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ticket{display:grid;grid-template-columns:auto minmax(0,1fr);margin:20px 0 16px;border:2px solid var(--red);border-radius:12px;background:#fff1f4;color:var(--red2);overflow:hidden}
+.stub{writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 8px;background:var(--red);color:#fff;font:800 13px/1 Nunito,system-ui,sans-serif;text-align:center}
+.tb{padding:10px 16px 12px;border-left:2px dashed var(--red)}
+.tp{font:700 34px/1.05 Caveat,cursive}
+.tm{display:flex;flex-wrap:wrap;gap:4px 16px;font:800 16px/1.3 Nunito,system-ui,sans-serif}
+.tm span{white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.send{min-height:48px;padding:14px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 17px/1 Nunito,system-ui,sans-serif;box-shadow:0 3px 0 var(--red2);cursor:pointer}
+.send:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+.send:disabled{opacity:.6;cursor:progress}
+.ghost{min-height:44px;padding:11px 18px;border:2px solid var(--red);border-radius:999px;background:#fff;color:var(--red2);font:800 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+.out{flex:1 1 14em;font:700 15px/1.4 Nunito,system-ui,sans-serif;color:var(--red2)}
+.small{display:block;min-height:44px;margin-top:8px;padding:10px 0;border:0;background:none;color:var(--soft);font:700 14px Nunito,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.cheers{display:block;width:150px;height:auto;margin:14px auto 0}
+.sum{margin:16px 0 0;font:700 32px/1.15 Caveat,cursive;color:var(--red2)}
+.prev{margin:16px 0 0;padding:10px 12px;border:2px dashed var(--edge);border-radius:10px;font:600 14px/1.4 Nunito,system-ui,sans-serif;color:var(--soft)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+@media(max-width:600px){.scene{--bw:150px}.note{padding:34px 16px 18px 46px;background-image:linear-gradient(90deg,transparent 31px,var(--margin) 31px 33px,transparent 33px),repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px)}.doodle{width:30px;top:12px;right:10px}h1,.kick{margin-right:30px}.days{grid-template-columns:minmax(0,1fr)}.tp{font-size:28px}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 40 40"><path d="M20 3l4 12 12 5-12 5-4 12-4-12-12-5 12-5z" fill="#f6c453" stroke="#d99a1c" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M4 13l5 5L21 4" fill="none" stroke="#d8334a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<section class="radio" aria-label="Music: songs you posted">
+  <div class="rhead">
+    <p class="rtitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/></svg>Songs from your blog</p>
+    <div class="rnav">
+      <button type="button" class="rbtn" id="prevT" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="rnum" id="tNum" aria-live="polite">1/7</span>
+      <button type="button" class="rbtn" id="nextT" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <div class="rembed"><div id="spot"></div><a class="rfall" id="rfall" href="https://open.spotify.com/track/61eTjTaHKwiCqJSYK6kG2H" target="_blank" rel="noopener">Listen on Spotify</a></div>
+</section>
+<main class="scene">
+  <svg id="cat" class="cat" data-mood="happy" viewBox="0 0 200 170" aria-hidden="true">
+    <g class="x joy"><use href="#star" x="4" y="6" width="34" height="34"/><use href="#star" x="166" y="14" width="26" height="26"/></g>
+    <path d="M34 78L44 12 96 46z" fill="var(--honey2)"/><path d="M166 78L156 12 104 46z" fill="var(--honey2)"/>
+    <path d="M46 62L51 28 78 46z" fill="#f4b4ab"/><path d="M154 62L149 28 122 46z" fill="#f4b4ab"/>
+    <ellipse cx="100" cy="102" rx="74" ry="66" fill="var(--honey)"/>
+    <g fill="none" stroke="var(--honey2)" stroke-width="5" stroke-linecap="round"><path d="M100 40v16"/><path d="M84 43l3 13"/><path d="M116 43l-3 13"/><path d="M30 96h14"/><path d="M33 112h13"/><path d="M170 96h-14"/><path d="M167 112h-13"/></g>
+    <ellipse cx="60" cy="108" rx="10" ry="5.5" fill="#ff8fa3" opacity=".5"/><ellipse cx="140" cy="108" rx="10" ry="5.5" fill="#ff8fa3" opacity=".5"/>
+    <ellipse cx="100" cy="116" rx="30" ry="21" fill="var(--snout)"/>
+    <g class="x happy worry sad cry" fill="var(--brown)"><ellipse cx="72" cy="86" rx="7" ry="8.5"/><ellipse cx="128" cy="86" rx="7" ry="8.5"/><circle cx="74.5" cy="83" r="2.5" fill="#fff"/><circle cx="130.5" cy="83" r="2.5" fill="#fff"/></g>
+    <g class="x joy" fill="none" stroke="var(--brown)" stroke-width="4" stroke-linecap="round"><path d="M64 88Q72 78 80 88"/><path d="M120 88Q128 78 136 88"/></g>
+    <g class="x worry sad cry" fill="none" stroke="#8a4a1a" stroke-width="3.5" stroke-linecap="round"><path d="M62 73L80 67"/><path d="M120 67L138 73"/></g>
+    <path d="M93 102h14l-7 8z" fill="#e8798a" stroke="var(--brown)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M100 110V116" stroke="var(--brown)" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="none" stroke="var(--brown)" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M70 114L38 108"/><path d="M70 120L40 124"/><path d="M130 114L162 108"/><path d="M130 120L160 124"/></g>
+    <g fill="none" stroke="var(--brown)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="x happy" d="M88 117Q94 124 100 117Q106 124 112 117"/>
+      <path class="x worry" d="M90 122Q95 118 100 122Q105 126 110 122"/>
+      <path class="x sad" d="M89 126Q100 116 111 126"/>
+    </g>
+    <path class="x cry" d="M87 129Q100 113 113 129Q100 123 87 129z" fill="#7a2230"/>
+    <g class="x joy"><path d="M84 116Q100 138 116 116z" fill="#7a2230"/><path d="M93 123Q100 130 107 123Q100 119 93 123z" fill="#ff7b93"/></g>
+    <path class="x sad" d="M131 96C128 102 127 105 131 107 135 105 134 102 131 96z" fill="#7cc4ff"/>
+    <g class="x cry" fill="none" stroke="#7cc4ff" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M68 96C66 106 65 118 68 130"/><path d="M132 96C134 106 135 118 132 130"/></g>
+  </svg>
+  <svg class="paws" viewBox="0 0 200 34" aria-hidden="true">
+    <g fill="var(--snout)" stroke="var(--honey2)" stroke-width="2"><ellipse cx="56" cy="17" rx="22" ry="14"/><ellipse cx="144" cy="17" rx="22" ry="14"/></g>
+    <path d="M48 23v-6M56 24v-7M64 23v-6M136 23v-6M144 24v-7M152 23v-6" stroke="var(--honey2)" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <section class="note" id="ask">
+    <svg class="doodle" aria-hidden="true"><use href="#star"/></svg>
+    <p class="kick" id="kick">Happy New Year!</p>
+    <p class="wish">May 2027 be terrrtemiz. 🧿 777</p>
+    <h1 id="q">Will you go on a Popmundo date with me?</h1>
+    <p class="sub">Tick one. Choose wisely.</p>
+    <div class="choices" id="choices">
+      <button type="button" class="btn yes" id="yes">Yes</button>
+      <button type="button" class="btn no" id="no">No</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <p class="ps">P.S. The cat helped write this. He was sitting in the bread aisle.</p>
+  </section>
+
+  <form class="note" id="yay" hidden novalidate>
+    <h1 id="yayT" tabindex="-1">Yay! It's a date.</h1>
+    <p class="sub">Our characters go out in the game, we hang out for real. Pick what and when.</p>
+
+    <fieldset>
+      <legend class="lbl">What do we do while they're out?</legend>
+      <div class="grid" id="plans">
+        <input class="opt" type="radio" name="plan" id="p1" value="Movie night: 3, 2, 1, play">
+        <label class="card" for="p1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 17h36v24H6z" fill="#fff" stroke="#1f2a5c" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10l36-6 1 6L6 17z" fill="#1f2a5c"/><path d="M12 9.500l4 5M21 8l4 5M30 6.500l4 5" stroke="#fff" stroke-width="2.4"/><path d="M20 23l11 6-11 6z" fill="#d8334a"/></svg><span>Movie night: 3, 2, 1, play</span></label>
+        <input class="opt" type="radio" name="plan" id="p2" value="Listening party, Sezen first">
+        <label class="card" for="p2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30v-6a16 16 0 0 1 32 0v6" fill="none" stroke="#1f2a5c" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="27" width="10" height="15" rx="4" fill="#d8334a" stroke="#1f2a5c" stroke-width="2.2"/><rect x="34" y="27" width="10" height="15" rx="4" fill="#d8334a" stroke="#1f2a5c" stroke-width="2.2"/><path d="M22 34V22l7-2v10" fill="none" stroke="#2f8f5b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="20" cy="34" r="2.4" fill="#2f8f5b"/><circle cx="27" cy="31" r="2.4" fill="#2f8f5b"/></svg><span>Listening party, Sezen&nbsp;first</span></label>
+        <input class="opt" type="radio" name="plan" id="p3" value="Video call + a drink">
+        <label class="card" for="p3"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="12" width="28" height="22" rx="4" fill="#fff" stroke="#1f2a5c" stroke-width="2.2"/><path d="M31 20l12-6v18l-12-6z" fill="#7cc4ff" stroke="#1f2a5c" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="21" r="2" fill="#1f2a5c"/><circle cx="22" cy="21" r="2" fill="#1f2a5c"/><path d="M11 26q6 5 12 0" fill="none" stroke="#1f2a5c" stroke-width="2.2" stroke-linecap="round"/><path d="M10 40h14M17 34v6" stroke="#1f2a5c" stroke-width="2.2" stroke-linecap="round"/></svg><span>Video call + a&nbsp;drink</span></label>
+        <input class="opt" type="radio" name="plan" id="p4" value="Pizza on both sides + call">
+        <label class="card" for="p4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44L6 12q18-10 36 0z" fill="#f6c453" stroke="#1f2a5c" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 12q18-10 36 0" fill="none" stroke="#b5834f" stroke-width="5" stroke-linecap="round"/><circle cx="19" cy="19" r="3.4" fill="#d8334a"/><circle cx="29" cy="24" r="3.4" fill="#d8334a"/><circle cx="23" cy="32" r="3" fill="#d8334a"/><path d="M31 15l3 2M15 26l3 1" stroke="#2f8f5b" stroke-width="2.4" stroke-linecap="round"/></svg><span>Pizza on both sides + call</span></label>
+        <input class="opt" type="radio" name="plan" id="p5" value="Just talk, bıdı bıdı">
+        <label class="card" for="p5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H16l-8 7v-7H8a4 4 0 0 1-4-4z" fill="#fff" stroke="#1f2a5c" stroke-width="2.2" stroke-linejoin="round"/><path d="M38 18h2a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4v6l-7-6H22" fill="#ffe3e8" stroke="#1f2a5c" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="18" r="2" fill="#d8334a"/><circle cx="19" cy="18" r="2" fill="#f6c453"/><circle cx="26" cy="18" r="2" fill="#2f8f5b"/></svg><span>Just talk, bıdı&nbsp;bıdı</span></label>
+        <input class="opt" type="radio" name="plan" id="p6" value="Surprise me">
+        <label class="card" for="p6"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="21" width="32" height="21" rx="2" fill="#d8334a" stroke="#1f2a5c" stroke-width="2.2"/><rect x="6" y="15" width="36" height="8" rx="2" fill="#2f8f5b" stroke="#1f2a5c" stroke-width="2.2"/><path d="M24 15v27" stroke="#f6c453" stroke-width="4"/><path d="M24 15c-4-8-12-6-8-1 2 2 8 1 8 1zm0 0c4-8 12-6 8-1-2 2-8 1-8 1z" fill="#f6c453" stroke="#1f2a5c" stroke-width="2" stroke-linejoin="round"/></svg><span>Surprise me</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="lbl">Where do our characters go? (optional)</legend>
+      <div class="chips" id="cities">
+        <input class="opt" type="radio" name="city" id="c1" value="İzmir"><label class="chip" for="c1">İzmir</label>
+        <input class="opt" type="radio" name="city" id="c2" value="İstanbul"><label class="chip" for="c2">İstanbul</label>
+        <input class="opt" type="radio" name="city" id="c3" value="Paris"><label class="chip" for="c3">Paris</label>
+        <input class="opt" type="radio" name="city" id="c4" value="Rio de Janeiro"><label class="chip" for="c4">Rio</label>
+        <input class="opt" type="radio" name="city" id="c5" value="Tokyo"><label class="chip" for="c5">Tokyo</label>
+        <input class="opt" type="radio" name="city" id="c6" value="you pick the city"><label class="chip" for="c6">You pick</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="lbl">When are you free? Tick every evening that works.</legend>
+      <div class="days" id="days"></div>
+    </fieldset>
+
+    <label class="lbl" for="msg">Anything else? (optional)</label>
+    <textarea id="msg" rows="2" maxlength="500" placeholder="e.g. what time works for you, or which movie"></textarea>
+    <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="ticket">
+      <div class="stub">Ticket for two</div>
+      <div class="tb"><div class="tp" id="tPlan">Pick a plan</div><div class="tm" id="tDays"><span>Pick the days</span></div></div>
+    </div>
+    <div class="row">
+      <button type="submit" class="send" id="send">Send my answer</button>
+      <button type="button" class="ghost" id="copy" hidden>Copy my answer</button>
+      <span class="out" id="status" aria-live="polite"></span>
+    </div>
+    <button type="button" class="small" id="again">Ask me again</button>
+  </form>
+
+  <section class="note" id="done" hidden>
+    <svg class="doodle" aria-hidden="true"><use href="#star"/></svg>
+    <h1 id="doneT" tabindex="-1">Sent!</h1>
+    <p class="sub" id="doneSub">Your answer is on its way to me.</p>
+    <svg class="cheers" viewBox="0 0 150 110" aria-hidden="true">
+      <g fill="none" stroke="#1f2a5c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="rotate(-16 50 60)"><path d="M36 16h28l-5 34a9 9 0 0 1-18 0z" fill="#fff"/><path d="M38.500 30h23l-3 20a9 9 0 0 1-17 0z" fill="#f6c453" stroke="none"/><path d="M50 60v30M38 92h24"/></g>
+        <g transform="rotate(16 100 60)"><path d="M86 16h28l-5 34a9 9 0 0 1-18 0z" fill="#fff"/><path d="M88.500 30h23l-3 20a9 9 0 0 1-17 0z" fill="#f6c453" stroke="none"/><path d="M100 60v30M88 92h24"/></g>
+      </g>
+      <use href="#star" x="64" y="0" width="22" height="22"/><use href="#star" x="18" y="2" width="12" height="12"/><use href="#star" x="122" y="6" width="12" height="12"/>
+    </svg>
+    <p class="sum" id="doneSum"></p>
+    <p class="prev" id="preview" hidden>Preview: no email was sent, because this copy has no script address (ENDPOINT).</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="exit" id="exit" hidden>
+  <div class="exitcard" role="dialog" aria-modal="true" aria-labelledby="exitT">
+    <svg class="doodle" aria-hidden="true"><use href="#star"/></svg>
+    <p class="exitT" id="exitT">Leaving? The cat will cry.</p>
+    <div class="row">
+      <button type="button" class="send" id="stay">I'm staying</button>
+      <button type="button" class="ghost" id="later">I'll think</button>
+    </div>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+// The Apps Script web app that emails each answer. Empty = preview mode, nothing is sent.
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwo6hYaV8cHo6SHlVyKYx7NwiKXapoPK0hjrCfFo9KQHMVmi11M1TczNcdTAu5nJNQ/exec';
+const $=id=>document.getElementById(id);
+const SHRINK_STEPS=6,DODGE_STEPS=7,NO_STEP=.1,NO_MIN=.4,YES_GROW=5,YES_MAX=10;
+const GUARD_MS=450,BURST=90,LIFE=140,GRAVITY=.25,NAME_MAX=24,CURSOR_GAP=40,TRIES=40,MSG_MAX=500;
+const DAY_NUMS=[3,6,0]; // Wednesday, Saturday, Sunday: the next one after today, never today itself
+const NO_LABELS=['No','Are you sure?','Really sure?','Think again','Pretty please?','I\'ll bring avocado','Don\'t do this to the cat'];
+const DODGE_LABELS=['Too slow','Not here','Missed','Over here!','Still no?','Almost!','So close'];
+const HINTS=['','Oops. Maybe that was an accident?','The cat is getting nervous.','The cat practised this all week.','Look at that little face.','He is not crying. You are crying.','The "No" button is losing confidence.'];
+const HINT_DODGE='Fine. Catch it if you can.',HINT_GONE='Looks like there is only one answer left.';
+const CONFETTI=['#d8334a','#f6c453','#2f8f5b','#ffffff','#7cc4ff'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const cat=$('cat'),yes=$('yes'),no=$('no'),ch=$('choices'),hint=$('hint');
+const ask=$('ask'),yay=$('yay'),done=$('done'),status=$('status'),msg=$('msg');
+const st={n:0,yes:false,noClicks:0,plan:'',city:'',days:[],msg:'',sent:false};
+let guard=0,cursor=null,name='';
+
+const pad2=v=>String(v).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const stage=()=>st.n<=SHRINK_STEPS?1:st.n<=SHRINK_STEPS+DODGE_STEPS?2:3;
+const scale=()=>Math.max(NO_MIN,1-st.n*NO_STEP);
+function mood(){if(st.yes)return 'joy';return st.n===0?'happy':st.n<3?'worry':st.n<SHRINK_STEPS?'sad':'cry';}
+
+const today=new Date();today.setHours(0,0,0,0);
+const OPTS=DAY_NUMS.map(w=>{
+  const d=new Date(today);d.setDate(today.getDate()+(w-today.getDay()+6)%7+1);
+  return {iso:iso(d),
+    name:d.toLocaleDateString('en-GB',{weekday:'long'}),
+    date:d.toLocaleDateString('en-GB',{day:'numeric',month:'long'}),
+    short:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+}).sort((a,b)=>a.iso<b.iso?-1:1);
+const picked=()=>OPTS.filter(o=>st.days.includes(o.iso));
+const daysLong=()=>picked().map(o=>`${o.name} ${o.date}`).join(', ');
+const planFull=()=>st.city?`${st.plan} · ${st.city}`:st.plan;
+
+function setName(){
+  let raw='';
+  try{raw=decodeURIComponent(location.hash.slice(1));}catch(e){raw='';}
+  raw=raw.replace(/[-_+]+/g,' ').trim();
+  const ok=raw.length>0&&raw.length<=NAME_MAX&&/^[\p{L} ]+$/u.test(raw);
+  name=ok?raw.split(/\s+/).map(cap).join(' '):'';
+  $('kick').textContent=name?`Happy New Year, ${name}!`:'Happy New Year!';
+}
+
+function render(){
+  cat.dataset.mood=mood();
+  yes.style.setProperty('--g',Math.min(st.n,YES_MAX)*YES_GROW);
+  no.style.setProperty('--s',scale());
+  const sg=stage();
+  ch.classList.toggle('loose',sg===2);
+  no.hidden=sg===3;
+  yes.textContent=sg===3?'Yes!':'Yes';
+  if(sg===1){
+    no.textContent=NO_LABELS[Math.min(st.n,NO_LABELS.length-1)];
+    no.style.left=no.style.top='';
+    hint.textContent=HINTS[Math.min(st.n,HINTS.length-1)];
+  }else if(sg===2){
+    no.textContent=DODGE_LABELS[(st.n-SHRINK_STEPS-1)%DODGE_LABELS.length];
+    hint.textContent=HINT_DODGE;
+  }else hint.textContent=HINT_GONE;
+}
+
+function dodge(){
+  const s=scale(),W=ch.clientWidth,H=ch.clientHeight,bw=no.offsetWidth*s,bh=no.offsetHeight*s;
+  const yx=yes.offsetLeft,yy=yes.offsetTop,yw=yes.offsetWidth,yh=yes.offsetHeight,gap=10;
+  const cx=parseFloat(no.style.left)||0,cy=parseFloat(no.style.top)||0;
+  const box=ch.getBoundingClientRect();
+  const px=cursor?cursor[0]-box.left:-1e4,py=cursor?cursor[1]-box.top:-1e4;
+  let pick=null;
+  for(let i=0;i<TRIES;i++){
+    const x=Math.random()*Math.max(0,W-bw),y=Math.random()*Math.max(0,H-bh);
+    if(x<yx+yw+gap&&x+bw>yx-gap&&y<yy+yh+gap&&y+bh>yy-gap)continue;
+    const nearCursor=px>x-CURSOR_GAP&&px<x+bw+CURSOR_GAP&&py>y-CURSOR_GAP&&py<y+bh+CURSOR_GAP;
+    const far=Math.hypot(x-cx,y-cy)>Math.min(W,H)*.35;
+    if(far&&!nearCursor){pick=[x,y];break;}
+    if(!pick)pick=[x,y];
+  }
+  if(pick){no.style.left=pick[0]+'px';no.style.top=pick[1]+'px';}
+}
+
+function shake(){
+  if(reduce.matches)return;
+  // The cat is an <svg>, which has no offsetWidth: getBoundingClientRect forces the restyle so the animation replays.
+  cat.classList.remove('shake');cat.getBoundingClientRect();cat.classList.add('shake');
+}
+
+function attempt(){
+  if(stage()===3)return;
+  if(stage()===1&&st.n+1>SHRINK_STEPS){no.style.left=no.offsetLeft+'px';no.style.top=no.offsetTop+'px';}
+  st.n++;
+  render();
+  if(stage()===2)dodge();
+  if(stage()===3)yes.focus();
+  shake();
+}
+
+const fx=$('fx'),g2=fx.getContext('2d');
+let parts=[],raf=0;
+function fit(){const r=window.devicePixelRatio||1;fx.width=innerWidth*r;fx.height=innerHeight*r;g2.setTransform(r,0,0,r,0,0);}
+function piece(p){
+  g2.save();g2.translate(p.x,p.y);g2.rotate(p.r);
+  g2.globalAlpha=Math.max(0,1-p.t/LIFE);g2.fillStyle=p.c;
+  g2.fillRect(-4*p.s,-2*p.s,8*p.s,4*p.s);
+  g2.restore();
+}
+function tick(){
+  g2.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.t<LIFE);
+  for(const p of parts){p.t++;p.vy+=GRAVITY;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;piece(p);}
+  raf=parts.length?requestAnimationFrame(tick):0;
+}
+function burst(x,y){
+  if(reduce.matches)return;
+  fit();
+  for(let i=0;i<BURST;i++){
+    const a=Math.random()*Math.PI*2,v=3+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*6,vr:(Math.random()-.5)*.4,s:.9+Math.random()*1.2,c:CONFETTI[i%CONFETTI.length],t:0});
+  }
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+
+function ticket(){
+  $('tPlan').textContent=st.plan?planFull():'Pick a plan';
+  const p=picked();
+  $('tDays').innerHTML=(p.length?p.map(o=>o.short):['Pick the days']).map(t=>`<span>${t}</span>`).join('');
+}
+function syncForm(){
+  for(const r of document.querySelectorAll('[name=plan]'))r.checked=r.value===st.plan;
+  for(const r of document.querySelectorAll('[name=city]'))r.checked=r.value===st.city;
+  for(const c of document.querySelectorAll('[name=day]'))c.checked=st.days.includes(c.value);
+  msg.value=st.msg;ticket();
+}
+function show(view){ask.hidden=view!=='ask';yay.hidden=view!=='yay';done.hidden=view!=='done';}
+
+function showYay(withBurst){
+  const r=yes.getBoundingClientRect();
+  if(!st.yes)st.noClicks=st.n;
+  st.yes=true;cat.classList.remove('shake');render();
+  show('yay');syncForm();
+  if(withBurst)burst(r.left+r.width/2,r.top+r.height/2);
+  $('yayT').focus({preventScroll:true});
+}
+function showDone(){
+  const p=picked();
+  $('doneSub').textContent=p.length===1?`Your answer is on its way to me. See you on ${p[0].name}!`:'Your answer is on its way to me. I\'ll tell you which evening I pick.';
+  $('doneSum').textContent=`${planFull()} · ${p.map(o=>o.short).join(', ')}`;
+  $('preview').hidden=Boolean(ENDPOINT);
+  show('done');
+  $('doneT').focus({preventScroll:true});
+}
+
+const answerText=()=>`Yes! ${planFull()}. I'm free: ${daysLong()}.${st.msg?' '+st.msg:''}`;
+async function submit(e){
+  e.preventDefault();
+  const err=!st.plan?'Pick what we do.':!st.days.length?'Tick at least one evening.':'';
+  if(err){status.textContent=err;return;}
+  const btn=$('send');
+  btn.disabled=true;status.textContent='Sending…';$('copy').hidden=true;
+  try{
+    if(ENDPOINT){
+      const body=new URLSearchParams({plan:planFull(),days:daysLong(),message:st.msg.slice(0,MSG_MAX),noClicks:String(st.noClicks),name:name||'New Year page',website:$('website').value});
+      const r=await fetch(ENDPOINT,{method:'POST',body});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();
+      if(!j.ok)throw new Error('script refused');
+    }
+    st.sent=true;status.textContent='';showDone();
+  }catch(ex){
+    status.textContent='Could not send. Copy your answer and message it to me.';
+    $('copy').hidden=false;
+  }finally{btn.disabled=false;}
+}
+
+$('days').innerHTML=OPTS.map((o,i)=>`<input class="opt" type="checkbox" name="day" id="d${i}" value="${o.iso}"><label class="day" for="d${i}"><span class="box"><svg aria-hidden="true"><use href="#tick"/></svg></span><span><b>${o.name}</b><small>${o.date}</small></span></label>`).join('');
+yes.addEventListener('click',()=>showYay(true));
+no.addEventListener('click',()=>{if(performance.now()<guard)return;attempt();});
+no.addEventListener('pointerdown',()=>{if(stage()!==2)return;guard=performance.now()+GUARD_MS;attempt();});
+no.addEventListener('pointerenter',e=>{if(stage()===2&&e.pointerType==='mouse')attempt();});
+ch.addEventListener('pointermove',e=>{cursor=[e.clientX,e.clientY];});
+ch.addEventListener('pointerleave',()=>{cursor=null;});
+$('plans').addEventListener('change',e=>{st.plan=e.target.value;ticket();status.textContent='';});
+$('cities').addEventListener('change',e=>{st.city=e.target.value;ticket();});
+$('days').addEventListener('change',()=>{st.days=[...document.querySelectorAll('[name=day]:checked')].map(c=>c.value);ticket();status.textContent='';});
+msg.addEventListener('input',()=>{st.msg=msg.value.slice(0,MSG_MAX);});
+yay.addEventListener('submit',submit);
+$('copy').addEventListener('click',async()=>{
+  const txt=answerText();
+  try{await navigator.clipboard.writeText(txt);status.textContent='Copied. Paste it to me in a message.';}
+  catch(ex){status.textContent=`Copy this: "${txt}"`;}
+});
+$('again').addEventListener('click',()=>{
+  st.n=0;st.yes=false;st.sent=false;status.textContent='';$('copy').hidden=true;show('ask');render();yes.focus();
+});
+addEventListener('resize',()=>{if(raf)fit();});
+addEventListener('hashchange',setName);
+
+// Playful "don't go" nudges while she hasn't sent an answer. Every one of them can be dismissed.
+const TITLE=document.title,AWAY_TITLE='Come back… the cat is waiting',AWAY_MIN_MS=1000,EXIT_COOLDOWN_MS=1500,EXIT_EDGE_PX=10,TOAST_MS=3500,HOP_MS=1600;
+const EXIT_LINES=['Leaving? The cat will cry.','Seriously? It is one click away.','Last chance. The cat is already wiping his eyes.','OK, this really is the last time. Almost.'];
+const finePointer=matchMedia('(hover: hover) and (pointer: fine)');
+const pending=()=>!st.sent;
+let hiddenAt=0,lastExit=-EXIT_COOLDOWN_MS,exitN=0,toastT=0,hopT=0;
+function toast(text){
+  const t=$('toast');t.textContent=text;
+  t.hidden=true;void t.offsetWidth;t.hidden=false; // replay the drop-in even if it is still showing
+  clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},TOAST_MS);
+}
+function hop(){
+  if(reduce.matches)return;
+  cat.classList.remove('hop');cat.getBoundingClientRect();cat.classList.add('hop');
+  clearTimeout(hopT);hopT=setTimeout(()=>cat.classList.remove('hop'),HOP_MS);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!pending()){document.title=TITLE;return;}
+  if(document.hidden){hiddenAt=Date.now();document.title=AWAY_TITLE;return;}
+  document.title=TITLE;
+  if(hiddenAt&&Date.now()-hiddenAt>AWAY_MIN_MS){
+    toast(st.yes?'You\'re back! Finish picking, the cat is waiting.':'You\'re back! The cat knew you would be.');hop();
+  }
+  hiddenAt=0;
+});
+function closeExit(){if($('exit').hidden)return;$('exit').hidden=true;render();}
+document.addEventListener('mouseout',e=>{
+  if(e.relatedTarget||e.clientY>EXIT_EDGE_PX||!finePointer.matches||!pending()||!$('exit').hidden)return;
+  const now=performance.now();
+  if(now-lastExit<EXIT_COOLDOWN_MS)return;
+  lastExit=now;
+  $('exitT').textContent=EXIT_LINES[exitN%EXIT_LINES.length];exitN++;
+  $('exit').hidden=false;cat.dataset.mood='cry';shake();$('stay').focus();
+});
+$('stay').addEventListener('click',()=>{closeExit();(st.yes?$('send'):yes).focus();});
+$('later').addEventListener('click',closeExit);
+$('exit').addEventListener('click',e=>{if(e.target===$('exit'))closeExit();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExit();});
+addEventListener('beforeunload',e=>{if(pending()){e.preventDefault();e.returnValue=true;}});
+
+// Mini player: Spotify's own compact embed (iFrame API), our buttons switch the track.
+// Every track is one she linked in her own blog posts; ids checked against Spotify's track pages.
+// Spotify gives no volume control, and plays ~30 s previews to visitors who are not logged in.
+const TRACKS=[['61eTjTaHKwiCqJSYK6kG2H','Sezen Aksu – Bu Gece'],['7kvNJ7gprYUP1Z5T5pmuLF','Chuck Berry – Run Rudolph Run'],['0Jum8KGvltBZLdXJuq0UcQ','Yüzyüzeyken Konuşuruz – Lades'],['1oYZDobKrPvJCfiiU4Xe3H','Dedublüman, Sıla – Acı Bal'],['7io2J4KxxJGudWkyJIb2LI','TUANA – Leyla'],['0fiQPbuolL2jVaZiYiW6oY','Sezen Aksu – Yeni ve Yeni Kalanlar'],['1bV9ZIvvlsv68FFX5pBNk7','manifest – Zehir']];
+const SPOTIFY_API='https://open.spotify.com/embed/iframe-api/v1',EMBED_H='80';
+let ti=0,spot=null,playing=false;
+function setTrack(i){
+  ti=(i+TRACKS.length)%TRACKS.length;
+  const id=TRACKS[ti][0];
+  $('tNum').textContent=`${ti+1}/${TRACKS.length}`;
+  $('rfall').href=`https://open.spotify.com/track/${id}`;
+  if(!spot)return;
+  const wasPlaying=playing;
+  spot.loadEntity(`spotify:track:${id}`);
+  if(wasPlaying)spot.play();
+}
+$('prevT').addEventListener('click',()=>setTrack(ti-1));
+$('nextT').addEventListener('click',()=>setTrack(ti+1));
+window.onSpotifyIframeApiReady=api=>{
+  const first=ti;
+  api.createController($('spot'),{uri:`spotify:track:${TRACKS[first][0]}`,width:'100%',height:EMBED_H},c=>{
+    spot=c;
+    if(ti!==first)c.loadEntity(`spotify:track:${TRACKS[ti][0]}`); // she switched before the player existed
+    c.addListener('ready',()=>{$('rfall').hidden=true;});
+    c.addListener('playback_update',e=>{playing=!e.data.isPaused;});
+  });
+};
+const spotScript=document.createElement('script');
+spotScript.src=SPOTIFY_API;spotScript.async=true;
+document.head.appendChild(spotScript);
+
+setName();render();
+}
+</script>
+</body>
+</html>
