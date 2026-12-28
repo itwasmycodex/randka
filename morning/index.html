@@ -27,6 +27,14 @@ body[data-t=dawn] .dawn,body[data-t=day] .day,body[data-t=night] .night{opacity:
 .dust{position:fixed;inset:0;z-index:-4;opacity:0;transition:opacity 3s ease;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='14' cy='20' r='1.4' fill-opacity='.8'/%3E%3Ccircle cx='70' cy='48' r='1' fill-opacity='.6'/%3E%3Ccircle cx='100' cy='12' r='1.6' fill-opacity='.5'/%3E%3Ccircle cx='40' cy='92' r='1.2' fill-opacity='.7'/%3E%3Ccircle cx='106' cy='84' r='.9' fill-opacity='.8'/%3E%3C/g%3E%3C/svg%3E");animation:twinkle 4s ease-in-out infinite alternate}
 body[data-t=night] .dust{opacity:1}
 @keyframes twinkle{to{filter:brightness(.6)}}
+.mood{position:fixed;inset:0;z-index:-4;opacity:0;transition:opacity 1.4s ease}
+.mood.on{opacity:1}
+#wx{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+body.poemmode[data-t] .sun{transition-duration:2s,1.2s}
+body.sunlow[data-t] .sun{transform:translateY(38%);opacity:1}
+body.sunhigh[data-t] .sun{transform:translateY(-28vh);opacity:1}
+body.poemmode[data-t] .sea{fill:var(--sea);transition:fill 1.4s}
+body.poemmode[data-t] .town{fill:var(--town);transition:fill 1.4s}
 .sun{position:fixed;z-index:-3;left:50%;bottom:26vh;width:min(46vw,260px);aspect-ratio:1;margin-left:calc(min(46vw,260px)/-2);border-radius:50%;background:radial-gradient(circle,#fff6c9 0,#ffd35c 45%,#ff9f43 70%,rgba(255,159,67,0) 72%);box-shadow:0 0 120px 40px rgba(255,200,90,.45);transform:translateY(75%);transition:transform 5s cubic-bezier(.2,.7,.2,1),opacity 3s}
 body[data-t=day] .sun{transform:translateY(-28vh)}
 body[data-t=night] .sun{transform:translateY(90%);opacity:0}
@@ -116,7 +124,7 @@ button:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 </style>
 </head>
 <body data-t="dawn">
-<div class="sky dawn"></div><div class="sky day"></div><div class="sky night"></div><div class="dust"></div>
+<div class="sky dawn"></div><div class="sky day"></div><div class="sky night"></div><div class="dust"></div><div class="mood" id="moodA"></div><div class="mood" id="moodB"></div>
 <div class="sun"></div>
 <div class="land" aria-hidden="true">
   <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice">
@@ -201,13 +209,14 @@ button:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
   </section>
   </div>
 </main>
+<canvas id="wx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 {
 // The Apps Script web app that emails the poem, only when she presses "Send my poem back". Empty = nothing is sent.
 const ENDPOINT='https://script.google.com/macros/s/AKfycbwo6hYaV8cHo6SHlVyKYx7NwiKXapoPK0hjrCfFo9KQHMVmi11M1TczNcdTAu5nJNQ/exec';
 const $=id=>document.getElementById(id);
-const DEFAULT_NAME='Efsun',NAME_MAX=24,SUNRISE_MS=2600,NEXT_MS=650,LINE_MS=1500,TOAST_MS=3200,DAY_MS=864e5;
+const DEFAULT_NAME='Efsun',NAME_MAX=24,SUNRISE_MS=2600,NEXT_MS=650,LINE_MS=3000,TOAST_MS=3200,DAY_MS=864e5;
 // One short verse per day, in rotation.
 const VERSES=[
   'Sabah önce seni aramaya geldi.\nNazik ol dedim.',
@@ -270,6 +279,63 @@ function pick(side){
 }
 // The last two lines are the same for every version: her own words about aura, handed back.
 const CLOSING=['Çan gibi dobra, gelgit gibi vefalı:','seninki gibi bir aura kopyalanamaz.'];
+// Each poem line brings its own weather: the sky, sea and town recolour and something falls or floats.
+// p = [kind, glyphs or colour, how many, vertical speed (negative rises), sideways speed]
+const THEMES={
+  sunset:{sky:'linear-gradient(#3b2a6b,#c8507a 50%,#ff9a56 80%,#ffd08a)',sun:'low',sea:'#7a3f6e',town:'#2a1c44',p:['dot','#ffe9a8',30]},
+  sunrise:{sky:'linear-gradient(#5b7fd0,#f3a6b4 60%,#ffd9a0)',sun:'low',sea:'#5f6fb5',town:'#2c3a78',p:['glyph',['🕊️'],7,-.2,.8]},
+  letter:{sky:'linear-gradient(#e9d9b8,#f5ead2 60%,#e2c79a)',sea:'#b89a6a',town:'#6b5536',p:['glyph',['✉️','🖋️'],14,-.6]},
+  threeam:{sky:'radial-gradient(ellipse at 70% 18%,#3a3f7a,#070a1c 70%)',sea:'#0a1030',town:'#05081a',p:['dot','#fff',90]},
+  kitchen:{sky:'linear-gradient(#ffb36b,#ffd9a0 60%,#fff1d6)',sea:'#d98a4a',town:'#7a4420',p:['glyph',['🎵','🎶','🫖'],18,-.9]},
+  car:{sky:'linear-gradient(#27306e,#7a4f9a 55%,#f08a6c)',sea:'#3a3570',town:'#191a40',p:['glyph',['🎵','🎶'],20,-.3,2.2]},
+  rain:{sky:'linear-gradient(#4a5568,#7b8aa0 60%,#a9b4c4)',sea:'#4f6276',town:'#2c3644',p:['rain','',170]},
+  sea:{sky:'radial-gradient(ellipse at 50% 30%,#1f3f7a,#060b22 72%)',sea:'#0f3a6e',town:'#07122e',p:['dot','#bfe3ff',70]},
+  brave:{sky:'linear-gradient(#2f8fe6,#8ccbff 60%,#e6f5ff)',sun:'high',sea:'#2b6fb0',town:'#34518f',p:['glyph',['☁️'],6,0,.5]},
+  show:{sky:'linear-gradient(#2a2350,#8a4a7a 60%,#f2a66a)',sea:'#4a3a7a',town:'#1c1638',p:['dot','#ffd35c',40]},
+  sight:{sky:'linear-gradient(#ff7aa2,#ffb3c7 55%,#ffe3ea)',sea:'#d9608a',town:'#8a2f55',p:['glyph',['✨','💘'],18,-.5]},
+  spring:{sky:'linear-gradient(#8fd3f4,#c8f0c0 60%,#f0ffd6)',sun:'high',sea:'#4fb0a0',town:'#3f8a5a',p:['glyph',['🌸','🌷','🍃'],28,.9,.5]},
+  shine:{sky:'linear-gradient(#f6b93b,#ffe08a 55%,#fff6d0)',sun:'high',sea:'#d9a030',town:'#8a5a10',p:['glyph',['✨'],26,-.3]},
+  plain:{sky:'linear-gradient(#63b6f0,#bfe3fb 55%,#ffe9c7)',sun:'high',sea:'#2b6fb0',town:'#34518f',p:['glyph',['☁️','🕊️'],8,0,.6]},
+  aura:{sky:'radial-gradient(ellipse at 50% 35%,#7b4fd0,#2a1a6b 55%,#0d1433)',sea:'#2a1f6b',town:'#150f3a',p:['glyph',['🧿','✨'],22,-.4]}};
+const LINE_THEMES=[['sunset','sunrise'],['letter','threeam'],['kitchen','car'],['rain','sea'],['brave','show'],['sight','spring'],['shine','plain']];
+const CLOSING_THEME='aura',EDGE=30,RAIN_LEN=16,TWO_PI=Math.PI*2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const wx=$('wx'),g=wx.getContext('2d');
+let drops=[],wraf=0,moodOn=null,timers=[];
+function fitWx(){const r=window.devicePixelRatio||1;wx.width=innerWidth*r;wx.height=innerHeight*r;g.setTransform(r,0,0,r,0,0);}
+function drop([kind,data,,vy=0,vx=0]){
+  const jitter=()=>.6+Math.random()*.8,rain=kind==='rain';
+  return {kind,x:Math.random()*innerWidth,y:Math.random()*innerHeight,ph:Math.random()*TWO_PI,
+    vy:rain?14+Math.random()*8:vy*jitter(),vx:rain?-2:vx*jitter(),
+    size:kind==='glyph'?16+Math.random()*18:1+Math.random()*2,
+    what:kind==='glyph'?data[Math.floor(Math.random()*data.length)]:data};
+}
+function wtick(t){
+  g.clearRect(0,0,innerWidth,innerHeight);
+  if(!drops.length){wraf=0;return;}
+  for(const d of drops){
+    d.x+=d.vx+(d.kind==='glyph'?Math.sin(t/900+d.ph)*.5:0);d.y+=d.vy;
+    if(d.y>innerHeight+EDGE)d.y=-EDGE;else if(d.y<-EDGE)d.y=innerHeight+EDGE;
+    if(d.x>innerWidth+EDGE)d.x=-EDGE;else if(d.x<-EDGE)d.x=innerWidth+EDGE;
+    if(d.kind==='rain'){g.strokeStyle='rgba(225,238,255,.6)';g.lineWidth=1.2;g.beginPath();g.moveTo(d.x,d.y);g.lineTo(d.x-3,d.y+RAIN_LEN);g.stroke();}
+    else if(d.kind==='dot'){g.globalAlpha=.3+.7*Math.abs(Math.sin(t/700+d.ph));g.fillStyle=d.what;g.beginPath();g.arc(d.x,d.y,d.size,0,TWO_PI);g.fill();}
+    else{g.globalAlpha=.9;g.font=`${d.size}px serif`;g.fillText(d.what,d.x,d.y);}
+    g.globalAlpha=1;
+  }
+  wraf=requestAnimationFrame(wtick);
+}
+function setTheme(key){
+  const th=key?THEMES[key]:null,b=document.body;
+  const next=moodOn===$('moodA')?$('moodB'):$('moodA');
+  if(moodOn)moodOn.classList.remove('on');
+  if(th){next.style.background=th.sky;next.classList.add('on');moodOn=next;b.style.setProperty('--sea',th.sea);b.style.setProperty('--town',th.town);}
+  else moodOn=null;
+  b.classList.toggle('poemmode',Boolean(th));
+  b.classList.toggle('sunlow',th?.sun==='low');b.classList.toggle('sunhigh',th?.sun==='high');
+  drops=[];
+  if(th&&!reduce.matches){fitWx();for(let i=0;i<th.p[2];i++)drops.push(drop(th.p));if(!wraf)wraf=requestAnimationFrame(wtick);}
+}
+function clearThemes(){for(const t of timers)clearTimeout(t);timers=[];setTheme(null);}
 const poemLines=()=>picks.map((s,i)=>QS[i][2+s]).concat(CLOSING);
 function finish(){
   show('end');cat.dataset.mood='joy';
@@ -277,13 +343,16 @@ function finish(){
   const lines=poemLines();
   $('poem').innerHTML=lines.map((t,i)=>`<li class="${i&&(i%2===0&&i<7||i===7)?'gap':''}" style="animation-delay:${i*LINE_MS}ms">${t}</li>`).join('')
     +`<li class="gap dots" style="animation-delay:${lines.length*LINE_MS}ms">. . .</li>`;
+  clearThemes();
+  lines.forEach((_,i)=>timers.push(setTimeout(()=>setTheme(i<QS.length?LINE_THEMES[i][picks[i]]:CLOSING_THEME),i*LINE_MS)));
+  timers.push(setTimeout(()=>setTheme(null),lines.length*LINE_MS)); // back to the night sky and the constellation
   const after=(lines.length+1)*LINE_MS;
   $('sealrow').style.animationDelay=after+'ms';
   $('endrow').style.animationDelay=after+LINE_MS+'ms';
   $('endT').focus({preventScroll:true});
 }
 function restart(){
-  picks=[];sealN=0;drawSky();
+  clearThemes();picks=[];sealN=0;drawSky();
   $('sealT').textContent='Yedi yıldız, yedi dize. Sekizincisi mühürlü. Bir dene.';
   $('status').textContent='';$('send').disabled=false;
   cat.dataset.mood='awake';show('quiz');ask();
@@ -321,6 +390,7 @@ $('send').addEventListener('click',async()=>{
   }catch(ex){status.textContent='Gönderilemedi. Cevaplarını bana kendin söyle.';btn.disabled=false;}
 });
 addEventListener('hashchange',setName);
+addEventListener('resize',()=>{if(wraf)fitWx();});
 
 // Mini player: Spotify's compact embed. First track is the one in her newest blog post (25.12.2026);
 // the rest are other songs she posted. Browsers do not allow sound before a click, so it starts
