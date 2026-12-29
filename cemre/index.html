@@ -49,7 +49,7 @@ h1:focus{outline:none}
 .sub{margin:0;font:600 24px/1.3 Caveat,cursive;color:var(--soft)}
 .poem{font:600 clamp(24px,5.4vw,29px)/1.32 Caveat,cursive}
 .poem p{margin:0 0 16px}
-.ln{display:block;opacity:0;animation:appear .8s both;animation-delay:calc(var(--i)*.8s)}
+.ln{display:block;opacity:0;animation:appear .8s both;animation-delay:calc(var(--i)*.7s)}
 .poem.all .ln{animation:none;opacity:1}
 .sign{text-align:right;color:var(--red2)}
 .pol{float:right;width:132px;margin:-6px -6px 10px 16px;padding:6px 6px 0;background:#fff;border-radius:3px;box-shadow:0 12px 24px -12px rgba(60,8,28,.7),0 0 0 1px rgba(0,0,0,.05);transform:rotate(4deg)}
@@ -97,6 +97,11 @@ textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px s
 .sum{margin:16px 0 0;font:700 30px/1.15 Caveat,cursive;color:var(--red2)}
 .big{display:block;margin:10px auto 0;width:120px;animation:beat 1.1s ease-in-out infinite}
 @keyframes beat{15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.radio{margin:26px auto 0;width:min(420px,100%);padding:4px 10px 10px;border-radius:14px;background:var(--paper);box-shadow:0 14px 30px -18px rgba(0,0,0,.7);transform:rotate(.5deg)}
+.rtitle{display:flex;align-items:center;gap:6px;min-height:40px;margin:0;font:700 22px/1 Caveat,cursive}
+.rembed{position:relative;height:80px;border-radius:12px;overflow:hidden;background:#282828}
+.rembed iframe{position:relative;z-index:1;display:block;border:0}
+.rfall{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif}
 .prev{margin:16px 0 0;padding:10px 12px;border:2px dashed var(--edge);border-radius:10px;font:600 14px/1.4 Nunito,system-ui,sans-serif;color:var(--soft)}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.paper{padding:30px 18px 22px}.pol{width:104px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{opacity:1}}
@@ -175,6 +180,10 @@ textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px s
     <p class="sum" id="doneSum"></p>
     <p class="prev" id="preview" hidden>Önizleme: sayfada gönderim adresi (ENDPOINT) olmadığı için e-posta gönderilmedi.</p>
   </section>
+  <section class="radio" aria-label="Müzik">
+    <p class="rtitle"><span aria-hidden="true">🎧</span>Okurken bunu aç</p>
+    <div class="rembed"><div id="spot"></div><a class="rfall" id="rfall" href="https://open.spotify.com/track/5BiYg12l7EpFZtrvWZpkT0" target="_blank" rel="noopener">Spotify'da dinle</a></div>
+  </section>
 </main>
 <script>
 {
@@ -184,14 +193,15 @@ const NAME='Cemre';
 const $=id=>document.getElementById(id);
 const SHRINK_STEPS=5,DODGE_STEPS=6,NO_STEP=.11,NO_MIN=.4,YES_GROW=5,YES_MAX=10;
 const GUARD_MS=450,BURST=80,LIFE=140,GRAVITY=.25,CURSOR_GAP=40,TRIES=40,MSG_MAX=500;
-const OPEN_MS=1900,LINE_MS=800,FLAKES=46;
+const OPEN_MS=1900,LINE_MS=700,FLAKES=46;
 const POEM=[
   ['Cemre,'],
-  ['Derler ki cemre üç kere düşer:','önce havaya, sonra suya, en son toprağa.','Dördüncüsünü kimse söylemedi:','bu kış doğrudan aklıma düştü.'],
-  ['O günden beri hava bir tık daha ılık,','İstanbul bir tık daha güzel,','ben de bir tık daha dalgınım.','Suçlusu belli; adı bu mektubun başında.'],
-  ['Gülüşün baharı bekletmiyor,','ışıltın da elbisenden değil, senden geliyor.','(Elbise de fena değil ama.)'],
-  ['Büyük laflar etmeyeceğim, acelem yok.','Ama bir akşamını bana ayırırsan','ocak ayı kendini mart sanacak.'],
-  ['Aşağıda küçük bir soru var.','Doğru cevabı sen de biliyorsun.']
+  ['Derler ki cemre üç kere düşer:','önce havaya, sonra suya, en son toprağa.','Dördüncüsünü meteoroloji açıklamadı:','bu kış doğrudan aklıma düştü.'],
+  ['O günden beri hava bir tık daha ılık,','İstanbul bir tık daha güzel,','ben de kombiyi bir kademe kıstım.','Fatura düşerse teşekkürü sana borçluyum.'],
+  ['Telefona bakıp sırıtırken yakalandım.','“İş maili” dedim, kimse inanmadı.','Wi-Fi misin bilmiyorum','ama ciddi bir bağlantı hissediyorum.'],
+  ['Navigasyona “en güzel rota” dedim,','beni sana çıkardı; itiraz etmedim.','Işıltın da elbisenden değil, senden geliyor.','(Elbise de fena değil ama.)'],
+  ['Büyük laflar etmeyeceğim, acelem yok.','Ama bir akşamını bana ayırırsan','ocak ayı kendini mart sanacak,','ben de kendimi şanslı.'],
+  ['Aşağıda küçük bir soru var.','“Hayır” düğmesine pek güvenme,','kendisi biraz dayanıksız.']
 ];
 // Venue facts were checked on the web on 2026-12-29; `off` = days (ISO) the plan is not available.
 const SAT='2027-01-02',SUN='2027-01-03',MON='2027-01-04';
@@ -357,6 +367,7 @@ $('open').addEventListener('click',()=>{
   const env=$('open');
   if(env.classList.contains('open'))return;
   env.classList.add('open');burst(env);
+  if(spot)spot.play(); // inside her tap, so the browser allows sound
   setTimeout(showLetter,reduce.matches?0:OPEN_MS);
 });
 $('skip').addEventListener('click',endPoem);
@@ -376,6 +387,17 @@ $('copy').addEventListener('click',async()=>{
 });
 $('again').addEventListener('click',()=>{st.n=0;$('open').classList.remove('open');show('env');});
 addEventListener('resize',fit);
+// Her song (Synapson - Fireball feat. Broken Back) in Spotify's compact embed; ~30 s preview if she is not logged in.
+const TRACK='5BiYg12l7EpFZtrvWZpkT0';
+let spot=null;
+window.onSpotifyIframeApiReady=api=>{
+  api.createController($('spot'),{uri:`spotify:track:${TRACK}`,width:'100%',height:'80'},c=>{
+    spot=c;
+  });
+};
+const spotScript=document.createElement('script');
+spotScript.src='https://open.spotify.com/embed/iframe-api/v1';spotScript.async=true;
+document.head.appendChild(spotScript);
 fit();
 if(!reduce.matches){
   flakes=Array.from({length:FLAKES},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:.8+Math.random()*2,v:.25+Math.random()*.7,a:.25+Math.random()*.5,p:Math.random()*6}));
