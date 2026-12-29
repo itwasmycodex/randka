@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Özür dilerim, ben bir eşşeğim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA school punishment: the whole screen is a blackboard that keeps writing "Ben bir eşşeğim."
+   in chalk while a sorry donkey holds up a note asking to be forgiven.
+   COLOUR blackboard green, chalk white, wooden frame, cream note, carrot orange accent
+   TYPE Caveat (chalk and handwriting) + Nunito */
+:root{--board:#1f4435;--board2:#173528;--wood:#8a5a33;--paper:#fffaf0;--ink:#2d2a26;--soft:#7a7166;--edge:#e6dcc8;--car:#f2762e;--car2:#c4551a;--fur:#a9a7a8;--fur2:#8b8889;--muz:#f1e7da}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;background:var(--board2)}
+body{margin:0;min-height:100%;display:grid;place-items:center;padding:26px max(14px,4vw) 40px;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse at 50% 30%,var(--board),var(--board2) 80%) fixed;box-shadow:inset 0 0 0 10px var(--wood)}
+.lines{position:fixed;inset:18px;z-index:0;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-start;gap:2px 22px;color:#fff;font:600 26px/1.25 Caveat,cursive;pointer-events:none}
+.lines span{opacity:0;animation:chalk .5s forwards}
+@keyframes chalk{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:.3;clip-path:inset(0)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+main{position:relative;z-index:1;width:min(540px,100%)}
+.donkey{display:block;width:190px;height:auto;margin:0 auto -26px;position:relative;z-index:2;transform-origin:50% 100%}
+.donkey .ear{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box}
+.donkey .el{transform-origin:80% 95%;transform:rotate(calc(var(--droop)*-1deg))}
+.donkey .er{transform-origin:20% 95%;transform:rotate(calc(var(--droop)*1deg))}
+.donkey .x{display:none}
+.donkey[data-mood=sorry] .sorry,.donkey[data-mood=sad] .sad,.donkey[data-mood=cry] .cry,.donkey[data-mood=joy] .joy{display:inline}
+.donkey.shake{animation:shake .45s ease}
+.donkey[data-mood=joy]{animation:hop .5s ease 3}
+@keyframes shake{25%{transform:rotate(-5deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+@keyframes hop{50%{transform:translateY(-12px)}}
+@keyframes pop{from{opacity:0;transform:scale(.92) rotate(-1deg)}}
+.note{position:relative;padding:40px 26px 24px;border-radius:6px 6px 12px 12px;background:var(--paper);box-shadow:0 26px 50px -20px rgba(0,0,0,.7);transform:rotate(-.6deg);animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+h1{margin:0;font:700 clamp(34px,7vw,46px)/1.05 Caveat,cursive;text-wrap:balance}
+h1:focus{outline:none}
+.big{margin:2px 0 6px;font:700 clamp(46px,11vw,68px)/1 Caveat,cursive;color:var(--car2);text-wrap:balance}
+.sub{margin:0;font:600 23px/1.3 Caveat,cursive;color:var(--soft)}
+.sub b{color:var(--ink)}
+.choices{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;min-height:140px;margin:16px 0 6px}
+.choices.loose{min-height:190px;align-items:flex-start}
+.btn{min-height:44px;padding:.32em .95em .4em;border:0;border-radius:999px;font:700 28px/1 Caveat,cursive;cursor:pointer}
+.yes{--g:0;background:var(--car);color:#fff;font-size:min(calc(28px + var(--g) * 1px),14vw);box-shadow:0 4px 0 var(--car2);transition:font-size .25s ease}
+.yes:active{transform:translateY(3px);box-shadow:0 1px 0 var(--car2)}
+.no{--s:1;background:#efe8da;color:var(--ink);box-shadow:0 4px 0 #d3c8b2;white-space:nowrap;transform:scale(var(--s));transform-origin:0 50%;transition:transform .25s ease,left .28s ease,top .28s ease}
+.loose .no{position:absolute;transform-origin:0 0}
+.hint{margin:0;min-height:2.6em;font:600 24px/1.3 Caveat,cursive;color:var(--car2)}
+:is(.btn,.send,.ghost,.small,textarea):focus-visible,.opt:focus-visible+label{outline:3px solid var(--ink);outline-offset:3px}
+fieldset{margin:0;padding:0;border:0}
+.lbl{display:block;margin:20px 0 8px;padding:0;font:800 15px/1.3 Nunito,system-ui,sans-serif;color:var(--soft)}
+.opt{position:absolute;opacity:0;width:1px;height:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:10px;min-height:64px;padding:8px 12px;border:2px solid var(--edge);border-radius:14px;background:#fff;font:700 23px/1.08 Caveat,cursive;cursor:pointer;transition:border-color .15s,background-color .15s,transform .15s}
+.card:hover{border-color:var(--ink)}
+.card .ico{font-size:28px;line-height:1;text-align:center}
+.opt:checked+.card{border-color:var(--car);background:#fff3ea;box-shadow:0 0 0 2px var(--car);transform:rotate(-.6deg)}
+textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fine{margin:20px 0 14px;padding:12px 16px;border:2px dashed var(--car);border-radius:12px;background:#fff3ea;color:var(--car2);font:700 26px/1.15 Caveat,cursive}
+.fine small{display:block;font:800 12px/1.6 Nunito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.send{min-height:48px;padding:14px 24px;border:0;border-radius:999px;background:var(--car);color:#fff;font:800 17px/1 Nunito,system-ui,sans-serif;box-shadow:0 3px 0 var(--car2);cursor:pointer}
+.send:active{transform:translateY(2px);box-shadow:0 1px 0 var(--car2)}
+.send:disabled{opacity:.6;cursor:progress}
+.ghost{min-height:44px;padding:11px 18px;border:2px solid var(--car);border-radius:999px;background:#fff;color:var(--car2);font:800 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+.out{flex:1 1 14em;font:700 15px/1.4 Nunito,system-ui,sans-serif;color:var(--car2)}
+.small{display:block;min-height:44px;margin-top:8px;padding:10px 0;border:0;background:none;color:var(--soft);font:700 14px Nunito,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.sum{margin:14px 0 0;font:700 30px/1.15 Caveat,cursive;color:var(--car2)}
+.prev{margin:16px 0 0;padding:10px 12px;border:2px dashed var(--edge);border-radius:10px;font:600 14px/1.4 Nunito,system-ui,sans-serif;color:var(--soft)}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.note{padding:36px 18px 20px}.donkey{width:150px;margin-bottom:-20px}.lines{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lines span{opacity:.3}}
+</style>
+</head>
+<body>
+<div class="lines" id="lines" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <svg id="donkey" class="donkey" data-mood="sorry" style="--droop:35" viewBox="0 0 200 190" aria-hidden="true">
+    <g class="ear el"><path d="M70 78C52 50 44 22 54 6c16 10 30 36 36 64z" fill="var(--fur2)"/><path d="M70 70C60 50 55 32 58 18c9 9 17 26 21 46z" fill="#e9b7b0"/></g>
+    <g class="ear er"><path d="M130 78c18-28 26-56 16-72-16 10-30 36-36 64z" fill="var(--fur2)"/><path d="M130 70c10-20 15-38 12-52-9 9-17 26-21 46z" fill="#e9b7b0"/></g>
+    <path d="M100 52c-34 0-54 26-54 60 0 20 8 34 14 44h80c6-10 14-24 14-44 0-34-20-60-54-60z" fill="var(--fur)"/>
+    <path d="M88 54c2-12 8-18 12-18s10 6 12 18c-6 6-18 6-24 0z" fill="#5b5556"/>
+    <ellipse cx="100" cy="146" rx="46" ry="36" fill="var(--muz)"/>
+    <ellipse cx="84" cy="140" rx="6" ry="8" fill="#5b5556"/><ellipse cx="116" cy="140" rx="6" ry="8" fill="#5b5556"/>
+    <g class="x sorry sad cry" fill="#2d2a26"><ellipse cx="74" cy="98" rx="8" ry="10"/><ellipse cx="126" cy="98" rx="8" ry="10"/><circle cx="77" cy="94" r="3" fill="#fff"/><circle cx="129" cy="94" r="3" fill="#fff"/></g>
+    <g class="x sorry sad cry" fill="none" stroke="#5b5556" stroke-width="4" stroke-linecap="round"><path d="M60 84l22-8"/><path d="M118 76l22 8"/></g>
+    <g class="x joy" fill="none" stroke="#2d2a26" stroke-width="5" stroke-linecap="round"><path d="M64 100q10-12 20 0"/><path d="M116 100q10-12 20 0"/></g>
+    <path class="x sorry" d="M84 164q16-8 32 0" fill="none" stroke="#5b5556" stroke-width="4" stroke-linecap="round"/>
+    <path class="x sad cry" d="M82 168q18-14 36 0" fill="none" stroke="#5b5556" stroke-width="4" stroke-linecap="round"/>
+    <g class="x joy"><path d="M76 158q24 26 48 0z" fill="#7a2230"/><path d="M84 158h32v8H84z" fill="#fff"/><path d="M100 158v8" stroke="#d9d2c6" stroke-width="2"/></g>
+    <path class="x sad" d="M130 110c-3 7-4 10 0 12 4-2 3-5 0-12z" fill="#7cc4ff"/>
+    <g class="x cry" fill="none" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M72 110c-3 12-4 24-1 38"/><path d="M128 110c3 12 4 24 1 38"/></g>
+    <g class="x joy" fill="#f2762e"><path transform="translate(26 40) scale(1.8)" d="M0 4C-6-1-4-7 0-4 4-7 6-1 0 4z"/><path transform="translate(176 46) rotate(14) scale(1.4)" d="M0 4C-6-1-4-7 0-4 4-7 6-1 0 4z"/></g>
+  </svg>
+
+  <section class="note" id="ask">
+    <h1 id="q" tabindex="-1">Özür dilerim.</h1>
+    <p class="big">Ben bir eşşeğim.</p>
+    <p class="sub">Tahtaya da yazıyorum. Şu ana kadar <b id="count">0</b> kere.</p>
+    <div class="choices" id="choices">
+      <button type="button" class="btn yes" id="yes">Affettim</button>
+      <button type="button" class="btn no" id="no">Affetmedim</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
+
+  <form class="note" id="yay" hidden novalidate>
+    <h1 id="yayT" tabindex="-1">Affedildim! Galiba.</h1>
+    <p class="sub">Ama eşeklik bedavaya gitmez. Cezamı sen seç, kaç tane istersen.</p>
+    <fieldset>
+      <legend class="lbl">Eşeğin cezası</legend>
+      <div class="grid" id="fines"></div>
+    </fieldset>
+    <label class="lbl" for="msg">Eşeğe iletmek istediğin bir şey? (isteğe bağlı)</label>
+    <textarea id="msg" rows="2" maxlength="500" placeholder="örn. bir daha olursa iki tatlı"></textarea>
+    <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="fine"><small>Ceza makbuzu</small><span id="fineT"></span></div>
+    <div class="row">
+      <button type="submit" class="send" id="send">Cezayı kes</button>
+      <button type="button" class="ghost" id="copy" hidden>Cezayı kopyala</button>
+      <span class="out" id="status" aria-live="polite"></span>
+    </div>
+    <button type="button" class="small" id="again">Vazgeçtim, bir daha özür dilesin</button>
+  </form>
+
+  <section class="note" id="done" hidden>
+    <h1 id="doneT" tabindex="-1">Ceza kesildi.</h1>
+    <p class="sub">Eşek cezasını çekecek. Söz, bir daha yapmayacak. (En azından aynısını.)</p>
+    <p class="sum" id="doneSum"></p>
+    <p class="prev" id="preview" hidden>Önizleme: sayfada gönderim adresi (ENDPOINT) olmadığı için e-posta gönderilmedi.</p>
+  </section>
+</main>
+<script>
+{
+// Apps Script web app URL (ends in /exec). Empty = preview mode, nothing is sent.
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwo6hYaV8cHo6SHlVyKYx7NwiKXapoPK0hjrCfFo9KQHMVmi11M1TczNcdTAu5nJNQ/exec';
+const $=id=>document.getElementById(id);
+const SHRINK_STEPS=6,DODGE_STEPS=5,NO_STEP=.1,NO_MIN=.4,YES_GROW=5,YES_MAX=10;
+const GUARD_MS=450,BURST=80,LIFE=140,GRAVITY=.25,CURSOR_GAP=40,TRIES=40,MSG_MAX=500,NAME_MAX=24;
+const LINE='Ben bir eşşeğim.',LINE_MS=650,LINE_FAST_MS=160,LINE_PX=30,WORD_PX=190,EAR_UP=-8,EAR_DOWN=35,EAR_STEP=9,EAR_MAX=95;
+const FINES=[['🍰','Tatlı ısmarla'],['💐','Çiçek getir'],['👑','Bir gün boyunca hep ben haklıyım'],['✍️','100 kere “ben bir eşşeğim” yaz'],['🎤','Sesli mesajla anırarak özür dile'],['🍣','Yemeğe götür, hesap eşekte'],['🧹','Bir hafta ne dersem o'],['🎁','Sürpriz yap, ama iyi olsun']];
+const NO_LABELS=['Affetmedim','Hâlâ affetmedim','Yok, olmaz','Biraz daha yalvar','Düşünüyorum','Az kaldı','Son kez hayır'];
+const DODGE_LABELS=['Utandım','Buradayım','Yakala','Affet artık','Kaçıyorum'];
+const HINTS=['','Haklısın. Daha hızlı yazıyorum.','Kulaklarım düştü, bak.','Tatlı ısmarlasam?','Çiçek de getiririm.','Anırarak özür dilesem? Aİİ-Aİİ.','Eşek kadar oldum, hâlâ öğreniyorum. Ama öğreniyorum.'];
+const HINT_DODGE='“Affetmedim” düğmesi bile utandı, kaçıyor.',HINT_GONE='Düğme gitti. Geriye tek bir seçenek kaldı, ne tesadüf.';
+const HEARTS=['#f2762e','#ff9f68','#ffd1b3','#c4551a','#ff6b8b','#fff'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const donkey=$('donkey'),yes=$('yes'),no=$('no'),ch=$('choices'),hint=$('hint'),status=$('status'),msg=$('msg'),lines=$('lines');
+const st={n:0,yes:false,noClicks:0,fines:[],msg:''};
+let guard=0,cursor=null,name='',written=0,lineT=0;
+
+const stage=()=>st.n<=SHRINK_STEPS?1:st.n<=SHRINK_STEPS+DODGE_STEPS?2:3;
+const scale=()=>Math.max(NO_MIN,1-st.n*NO_STEP);
+const mood=()=>st.yes?'joy':st.n===0?'sorry':st.n<4?'sad':'cry';
+const show=v=>{for(const id of ['ask','yay','done'])$(id).hidden=id!==v;scrollTo(0,0);};
+
+function setName(){
+  let raw='';
+  try{raw=decodeURIComponent(location.hash.slice(1));}catch(e){raw='';}
+  raw=raw.replace(/[-_+]+/g,' ').trim();
+  const ok=raw.length>0&&raw.length<=NAME_MAX&&/^[\p{L} ]+$/u.test(raw);
+  name=ok?raw.split(/\s+/).map(w=>w.charAt(0).toLocaleUpperCase('tr')+w.slice(1)).join(' '):'';
+  $('q').textContent=name?`Özür dilerim, ${name}.`:'Özür dilerim.';
+}
+function render(){
+  donkey.dataset.mood=mood();
+  donkey.style.setProperty('--droop',st.yes?EAR_UP:Math.min(EAR_MAX,EAR_DOWN+st.n*EAR_STEP));
+  yes.style.setProperty('--g',Math.min(st.n,YES_MAX)*YES_GROW);
+  no.style.setProperty('--s',scale());
+  const sg=stage();
+  ch.classList.toggle('loose',sg===2);
+  no.hidden=sg===3;
+  yes.textContent=sg===3?'Affettim!':'Affettim';
+  if(sg===1){
+    no.textContent=NO_LABELS[Math.min(st.n,NO_LABELS.length-1)];
+    no.style.left=no.style.top='';
+    hint.textContent=HINTS[Math.min(st.n,HINTS.length-1)];
+  }else if(sg===2){
+    no.textContent=DODGE_LABELS[(st.n-SHRINK_STEPS-1)%DODGE_LABELS.length];
+    hint.textContent=HINT_DODGE;
+  }else hint.textContent=HINT_GONE;
+}
+function dodge(){
+  const s=scale(),W=ch.clientWidth,H=ch.clientHeight,bw=no.offsetWidth*s,bh=no.offsetHeight*s;
+  const yx=yes.offsetLeft,yy=yes.offsetTop,yw=yes.offsetWidth,yh=yes.offsetHeight,gap=10;
+  const cx=parseFloat(no.style.left)||0,cy=parseFloat(no.style.top)||0;
+  const box=ch.getBoundingClientRect();
+  const px=cursor?cursor[0]-box.left:-1e4,py=cursor?cursor[1]-box.top:-1e4;
+  let pick=null;
+  for(let i=0;i<TRIES;i++){
+    const x=Math.random()*Math.max(0,W-bw),y=Math.random()*Math.max(0,H-bh);
+    if(x<yx+yw+gap&&x+bw>yx-gap&&y<yy+yh+gap&&y+bh>yy-gap)continue;
+    const nearCursor=px>x-CURSOR_GAP&&px<x+bw+CURSOR_GAP&&py>y-CURSOR_GAP&&py<y+bh+CURSOR_GAP;
+    const far=Math.hypot(x-cx,y-cy)>Math.min(W,H)*.35;
+    if(far&&!nearCursor){pick=[x,y];break;}
+    if(!pick)pick=[x,y];
+  }
+  if(pick){no.style.left=pick[0]+'px';no.style.top=pick[1]+'px';}
+}
+function shake(){
+  if(reduce.matches)return;
+  donkey.classList.remove('shake');donkey.getBoundingClientRect();donkey.classList.add('shake');
+}
+function attempt(){
+  if(stage()===3)return;
+  if(stage()===1&&st.n+1>SHRINK_STEPS){no.style.left=no.offsetLeft+'px';no.style.top=no.offsetTop+'px';}
+  st.n++;render();
+  if(stage()===2)dodge();
+  if(stage()===3)yes.focus();
+  shake();
+}
+
+// The blackboard: one more chalk line at a time; faster after every "Affetmedim", wiped and restarted when full.
+function writeLine(){
+  const cap=Math.floor(lines.clientHeight/LINE_PX)*Math.max(1,Math.floor(lines.clientWidth/WORD_PX));
+  if(lines.childElementCount>=cap)lines.textContent='';
+  const s=document.createElement('span');s.textContent=LINE;lines.appendChild(s);
+  $('count').textContent=++written;
+  if(!st.yes)lineT=setTimeout(writeLine,st.n?LINE_FAST_MS:LINE_MS);
+}
+
+const fx=$('fx'),g2=fx.getContext('2d');
+let parts=[],raf=0;
+function fit(){const r=devicePixelRatio||1;fx.width=innerWidth*r;fx.height=innerHeight*r;g2.setTransform(r,0,0,r,0,0);}
+function heart(p){
+  g2.save();g2.translate(p.x,p.y);g2.rotate(p.r);g2.scale(p.s,p.s);
+  g2.globalAlpha=Math.max(0,1-p.t/LIFE);g2.fillStyle=p.c;
+  g2.beginPath();g2.moveTo(0,5);g2.bezierCurveTo(-12,-3,-7,-13,0,-6);g2.bezierCurveTo(7,-13,12,-3,0,5);g2.fill();
+  g2.restore();
+}
+function tick(){
+  g2.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.t<LIFE);
+  for(const p of parts){p.t++;p.vy+=GRAVITY;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;heart(p);}
+  raf=parts.length?requestAnimationFrame(tick):0;
+}
+function burst(el){
+  if(reduce.matches)return;
+  fit();
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let i=0;i<BURST;i++){
+    const a=Math.random()*Math.PI*2,v=3+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:.9+Math.random()*1.6,c:HEARTS[i%HEARTS.length],t:0});
+  }
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+
+const fineText=()=>st.fines.length?st.fines.join(' + '):'Henüz ceza yok. Eşek umutlanmasın.';
+const answerText=()=>`Affettim. Ceza: ${st.fines.join(' + ')}.${st.msg?' '+st.msg:''}`;
+async function submit(e){
+  e.preventDefault();
+  if(!st.fines.length){status.textContent='En az bir ceza seç. Bedavaya affetmek yok.';return;}
+  const btn=$('send');
+  btn.disabled=true;status.textContent='Gönderiyorum…';$('copy').hidden=true;
+  try{
+    if(ENDPOINT){
+      const body=new URLSearchParams({plan:`Özür kabul edildi. Ceza: ${st.fines.join(' + ')}`,days:'(özür sayfası)',message:st.msg.slice(0,MSG_MAX),noClicks:String(st.noClicks),name,website:$('website').value});
+      const r=await fetch(ENDPOINT,{method:'POST',body});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();
+      if(!j.ok)throw new Error('script refused');
+    }
+    status.textContent='';
+    $('doneSum').textContent=st.fines.join(' + ');
+    $('preview').hidden=Boolean(ENDPOINT);
+    show('done');burst($('doneT'));$('doneT').focus({preventScroll:true});
+  }catch(ex){
+    console.error(ex);
+    status.textContent='Gönderemedim. Cezayı kopyalayıp bana mesaj olarak atar mısın?';
+    $('copy').hidden=false;
+  }finally{btn.disabled=false;}
+}
+
+$('fines').innerHTML=FINES.map((f,i)=>`<input class="opt" type="checkbox" name="fine" id="f${i}" value="${f[1]}"><label class="card" for="f${i}"><span class="ico" aria-hidden="true">${f[0]}</span><span>${f[1]}</span></label>`).join('');
+$('fines').addEventListener('change',()=>{st.fines=[...document.querySelectorAll('[name=fine]:checked')].map(c=>c.value);$('fineT').textContent=fineText();status.textContent='';});
+yes.addEventListener('click',()=>{
+  st.noClicks=st.n;st.yes=true;clearTimeout(lineT);donkey.classList.remove('shake');render();
+  burst(yes);show('yay');$('fineT').textContent=fineText();$('yayT').focus({preventScroll:true});
+});
+no.addEventListener('click',()=>{if(performance.now()<guard)return;attempt();});
+no.addEventListener('pointerdown',()=>{if(stage()!==2)return;guard=performance.now()+GUARD_MS;attempt();});
+no.addEventListener('pointerenter',e=>{if(stage()===2&&e.pointerType==='mouse')attempt();});
+ch.addEventListener('pointermove',e=>{cursor=[e.clientX,e.clientY];});
+ch.addEventListener('pointerleave',()=>{cursor=null;});
+msg.addEventListener('input',()=>{st.msg=msg.value.slice(0,MSG_MAX);});
+$('yay').addEventListener('submit',submit);
+$('copy').addEventListener('click',async()=>{
+  const txt=answerText();
+  try{await navigator.clipboard.writeText(txt);status.textContent='Kopyalandı. Bana mesaj olarak yapıştır.';}
+  catch(ex){status.textContent=`Şunu kopyala: “${txt}”`;}
+});
+$('again').addEventListener('click',()=>{st.n=0;st.yes=false;show('ask');render();writeLine();});
+addEventListener('resize',()=>{if(raf)fit();});
+addEventListener('hashchange',setName);
+setName();render();writeLine();
+}
+</script>
+</body>
+</html>
