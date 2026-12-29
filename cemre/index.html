@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cemre'ye bir mektup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA a sealed letter on a snowy January night: open it, read the poem, answer the question, build the date.
+   COLOUR plum night with snow, cream paper, wax red, a little gold (her glitter dress)
+   TYPE Caveat (handwriting) + Nunito */
+:root{--bg:#24091a;--bg2:#5a1a3a;--paper:#fffaf3;--ink:#3a1626;--soft:#8a5a6c;--edge:#ecd3d9;--red:#d7263d;--red2:#a3172c;--gold:#e8b85c;--env:#fbe6d8;--env2:#f0cdb9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;background:var(--bg)}
+body{margin:0;min-height:100%;display:grid;place-items:center;padding:28px max(14px,4vw) 36px;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse at 50% 30%,var(--bg2),var(--bg) 75%) fixed}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+main{position:relative;width:min(580px,100%)}
+.envwrap{display:grid;justify-items:center;gap:26px;padding:8vh 0}
+.kick{margin:0;color:#ffe9ef;font:700 34px/1.1 Caveat,cursive;text-align:center}
+.tap{margin:0;color:var(--gold);font:800 14px/1 Nunito,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;animation:pulse 1.6s ease-in-out infinite}
+.env{position:relative;width:min(340px,84vw);aspect-ratio:3/2;padding:0;border:0;background:none;cursor:pointer;perspective:900px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45));animation:wig 3s ease-in-out infinite}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:8px}
+.env>span{position:absolute;display:block}
+.eback{inset:0;border-radius:8px;background:#e9c3ad}
+.esheet{z-index:1;left:6%;right:6%;top:8%;height:86%;padding:14px 16px;border-radius:4px;background:var(--paper);text-align:left;font:700 26px/1 Caveat,cursive;color:var(--ink);transition:transform 1s .45s cubic-bezier(.2,.8,.2,1)}
+.esheet i{display:block;height:2px;margin-top:14px;border-radius:2px;background:var(--edge)}
+.esheet i:last-child{width:60%}
+.efront{z-index:2;inset:0;border-radius:8px;background:linear-gradient(180deg,var(--env),#f6d9c8);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.eflap{z-index:3;inset:0;border-radius:8px;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;transition:transform .6s ease,z-index 0s .3s}
+.eseal{z-index:4;left:50%;top:57%;width:58px;height:58px;margin:-29px 0 0 -29px;display:grid!important;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0506a,var(--red) 55%,var(--red2));color:#ffd9df;font-size:26px;box-shadow:0 3px 0 var(--red2),0 0 0 4px rgba(163,23,44,.25);transition:opacity .3s,transform .3s}
+.eto{z-index:3;left:0;right:0;bottom:9%;text-align:center;font:700 34px/1 Caveat,cursive;color:var(--red2)}
+.env.open{animation:none}
+.env.open~.tap{visibility:hidden}
+.env.open .eflap{transform:rotateX(180deg);z-index:0}
+.env.open .eseal{opacity:0;transform:scale(.3)}
+.env.open .esheet{transform:translateY(-64%)}
+@keyframes wig{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-3deg)}93%{transform:rotate(3deg)}97%{transform:rotate(-1.5deg)}}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9) rotate(-1.5deg)}}
+.paper{position:relative;padding:34px 28px 26px;border-radius:6px 6px 12px 12px;background:var(--paper);box-shadow:0 30px 60px -24px rgba(0,0,0,.7);transform:rotate(-.5deg);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.paper::before{content:"";position:absolute;top:-10px;left:50%;width:110px;height:22px;margin-left:-55px;background:rgba(232,184,92,.75);transform:rotate(-2deg)}
+h1{margin:0 0 6px;font:700 clamp(36px,7.4vw,52px)/1.03 Caveat,cursive;text-wrap:balance}
+h1:focus{outline:none}
+.sub{margin:0;font:600 24px/1.3 Caveat,cursive;color:var(--soft)}
+.poem{font:600 clamp(24px,5.4vw,29px)/1.32 Caveat,cursive}
+.poem p{margin:0 0 16px}
+.ln{display:block;opacity:0;animation:appear .8s both;animation-delay:calc(var(--i)*.8s)}
+.poem.all .ln{animation:none;opacity:1}
+.sign{text-align:right;color:var(--red2)}
+.pol{float:right;width:132px;margin:-6px -6px 10px 16px;padding:6px 6px 0;background:#fff;border-radius:3px;box-shadow:0 12px 24px -12px rgba(60,8,28,.7),0 0 0 1px rgba(0,0,0,.05);transform:rotate(4deg)}
+.pol img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.pol figcaption{font:700 19px/1.6 Caveat,cursive;text-align:center}
+.choices{position:relative;clear:both;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;min-height:150px;margin:18px 0 6px}
+.choices.loose{min-height:190px;align-items:flex-start}
+.btn{min-height:44px;padding:.32em .95em .4em;border:0;border-radius:999px;font:700 28px/1 Caveat,cursive;cursor:pointer}
+.yes{--g:0;background:var(--red);color:#fff;font-size:min(calc(28px + var(--g) * 1px),15vw);box-shadow:0 4px 0 var(--red2);transition:font-size .25s ease}
+.yes:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+.no{--s:1;background:#f4e9ec;color:var(--ink);box-shadow:0 4px 0 #dcc3ca;white-space:nowrap;transform:scale(var(--s));transform-origin:0 50%;transition:transform .25s ease,left .28s ease,top .28s ease}
+.loose .no{position:absolute;transform-origin:0 0}
+.hint{margin:0;min-height:1.4em;font:600 24px/1.3 Caveat,cursive;color:var(--red2)}
+:is(.btn,.send,.ghost,.small,textarea):focus-visible,.opt:focus-visible+label{outline:3px solid var(--ink);outline-offset:3px}
+fieldset{margin:0;padding:0;border:0}
+.lbl{display:block;margin:22px 0 8px;padding:0;font:800 15px/1.3 Nunito,system-ui,sans-serif;color:var(--soft)}
+.opt{position:absolute;opacity:0;width:1px;height:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;min-height:76px;padding:8px 12px;border:2px solid var(--edge);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background-color .15s,transform .15s}
+.card:hover,.chip:hover{border-color:var(--ink)}
+.card .ico{font-size:30px;line-height:1;text-align:center}
+.card b{display:block;font:700 24px/1.05 Caveat,cursive}
+.card small{display:block;margin-top:2px;font:700 12px/1.3 Nunito,system-ui,sans-serif;color:var(--soft)}
+.card em{font-style:normal;color:var(--red2)}
+.opt:checked+.card{border-color:var(--red);background:#fff0f3;box-shadow:0 0 0 2px var(--red);transform:rotate(-.6deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:block;min-height:44px;padding:9px 16px;border:2px solid var(--edge);border-radius:999px;background:#fff;font:800 15px/1.5 Nunito,system-ui,sans-serif;cursor:pointer}
+.chip b{font:700 22px/1 Caveat,cursive}
+.opt:checked+.chip{border-color:var(--red);background:var(--red);color:#fff}
+textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ticket{display:grid;grid-template-columns:auto minmax(0,1fr);margin:22px 0 8px;border:2px solid var(--red);border-radius:12px;background:#fff1f4;color:var(--red2);overflow:hidden}
+.stub{writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 8px;background:var(--red);color:#fff;font:800 13px/1 Nunito,system-ui,sans-serif;text-align:center}
+.tb{padding:10px 16px 12px;border-left:2px dashed var(--red)}
+.tp{font:700 30px/1.08 Caveat,cursive}
+.tm{margin-top:4px;font:800 15px/1.35 Nunito,system-ui,sans-serif}
+.warn{margin:0 0 14px;min-height:1.2em;font:700 13px/1.4 Nunito,system-ui,sans-serif;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.send{min-height:48px;padding:14px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 17px/1 Nunito,system-ui,sans-serif;box-shadow:0 3px 0 var(--red2);cursor:pointer}
+.send:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+.send:disabled{opacity:.6;cursor:progress}
+.ghost{min-height:44px;padding:11px 18px;border:2px solid var(--red);border-radius:999px;background:#fff;color:var(--red2);font:800 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+.out{flex:1 1 14em;font:700 15px/1.4 Nunito,system-ui,sans-serif;color:var(--red2)}
+.small{display:block;min-height:44px;margin-top:8px;padding:10px 0;border:0;background:none;color:var(--soft);font:700 14px Nunito,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.sum{margin:16px 0 0;font:700 30px/1.15 Caveat,cursive;color:var(--red2)}
+.big{display:block;margin:10px auto 0;width:120px;animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.prev{margin:16px 0 0;padding:10px 12px;border:2px dashed var(--edge);border-radius:10px;font:600 14px/1.4 Nunito,system-ui,sans-serif;color:var(--soft)}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.paper{padding:30px 18px 22px}.pol{width:104px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <section class="envwrap" id="env">
+    <p class="kick">Sana bir mektup var.</p>
+    <button type="button" class="env" id="open" aria-label="Mektubu aç">
+      <span class="eback"></span>
+      <span class="esheet">Cemre,<i></i><i></i><i></i></span>
+      <span class="efront"></span>
+      <span class="eflap"></span>
+      <span class="eto">Cemre'ye</span>
+      <span class="eseal">♥</span>
+    </button>
+    <p class="tap">açmak için dokun</p>
+  </section>
+
+  <section class="paper" id="letter" hidden>
+    <div class="poem" id="poem" tabindex="-1"></div>
+    <div class="row">
+      <button type="button" class="send" id="toAsk" hidden>Soruyu göster</button>
+      <button type="button" class="small" id="skip">hepsini göster</button>
+    </div>
+  </section>
+
+  <section class="paper" id="ask" hidden>
+    <figure class="pol"><img src="cemre.webp" alt="Cemre" width="480" height="600"><figcaption>ışıltının sahibi</figcaption></figure>
+    <h1 id="q" tabindex="-1">Cemre, benimle bir randevuya çıkar mısın?</h1>
+    <p class="sub">Birini seç. Akıllıca seç.</p>
+    <div class="choices" id="choices">
+      <button type="button" class="btn yes" id="yes">Evet</button>
+      <button type="button" class="btn no" id="no">Hayır</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
+
+  <form class="paper" id="yay" hidden novalidate>
+    <h1 id="yayT" tabindex="-1">Yaşasın! Randevumuz var.</h1>
+    <p class="sub">Şimdi en güzel kısım: ne yapalım, hangi gün, saat kaçta?</p>
+    <fieldset>
+      <legend class="lbl">Ne yapalım? İstediğin kadar seç, birleştiririz. Biri hariç hepsi Anadolu yakasında; o da vapur mesafesinde.</legend>
+      <div class="grid" id="plans"></div>
+    </fieldset>
+    <fieldset>
+      <legend class="lbl">Hangi gün? Uyanların hepsini işaretle.</legend>
+      <div class="chips" id="days"></div>
+    </fieldset>
+    <fieldset>
+      <legend class="lbl">Saat kaçta buluşalım?</legend>
+      <div class="chips" id="hours"></div>
+    </fieldset>
+    <label class="lbl" for="msg">Eklemek istediğin bir şey? (isteğe bağlı)</label>
+    <textarea id="msg" rows="2" maxlength="500" placeholder="örn. suşiden sonra tatlı şart"></textarea>
+    <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="ticket">
+      <div class="stub">İki kişilik bilet</div>
+      <div class="tb"><div class="tp" id="tPlan"></div><div class="tm" id="tWhen"></div></div>
+    </div>
+    <p class="warn" id="warn" aria-live="polite"></p>
+    <div class="row">
+      <button type="submit" class="send" id="send">Cevabı gönder</button>
+      <button type="button" class="ghost" id="copy" hidden>Cevabı kopyala</button>
+      <span class="out" id="status" aria-live="polite"></span>
+    </div>
+    <button type="button" class="small" id="again">Mektubu baştan oku</button>
+  </form>
+
+  <section class="paper" id="done" hidden>
+    <h1 id="doneT" tabindex="-1">Gönderildi!</h1>
+    <p class="sub" id="doneSub"></p>
+    <svg class="big" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88C20 66 2 48 2 28 2 13 13 3 27 3c10 0 18 6 23 14 5-8 13-14 23-14 14 0 25 10 25 25 0 20-18 38-48 60z" fill="#d7263d"/></svg>
+    <p class="sum" id="doneSum"></p>
+    <p class="prev" id="preview" hidden>Önizleme: sayfada gönderim adresi (ENDPOINT) olmadığı için e-posta gönderilmedi.</p>
+  </section>
+</main>
+<script>
+{
+// Apps Script web app URL (ends in /exec). Empty = preview mode, nothing is sent.
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwo6hYaV8cHo6SHlVyKYx7NwiKXapoPK0hjrCfFo9KQHMVmi11M1TczNcdTAu5nJNQ/exec';
+const NAME='Cemre';
+const $=id=>document.getElementById(id);
+const SHRINK_STEPS=5,DODGE_STEPS=6,NO_STEP=.11,NO_MIN=.4,YES_GROW=5,YES_MAX=10;
+const GUARD_MS=450,BURST=80,LIFE=140,GRAVITY=.25,CURSOR_GAP=40,TRIES=40,MSG_MAX=500;
+const OPEN_MS=1900,LINE_MS=800,FLAKES=46;
+const POEM=[
+  ['Cemre,'],
+  ['Derler ki cemre üç kere düşer:','önce havaya, sonra suya, en son toprağa.','Dördüncüsünü kimse söylemedi:','bu kış doğrudan aklıma düştü.'],
+  ['O günden beri hava bir tık daha ılık,','İstanbul bir tık daha güzel,','ben de bir tık daha dalgınım.','Suçlusu belli; adı bu mektubun başında.'],
+  ['Gülüşün baharı bekletmiyor,','ışıltın da elbisenden değil, senden geliyor.','(Elbise de fena değil ama.)'],
+  ['Büyük laflar etmeyeceğim, acelem yok.','Ama bir akşamını bana ayırırsan','ocak ayı kendini mart sanacak.'],
+  ['Aşağıda küçük bir soru var.','Doğru cevabı sen de biliyorsun.']
+];
+// Venue facts were checked on the web on 2026-12-29; `off` = days (ISO) the plan is not available.
+const SAT='2027-01-02',SUN='2027-01-03',MON='2027-01-04';
+const DAYS=[[SAT,'Cumartesi','2 Ocak'],[SUN,'Pazar','3 Ocak'],[MON,'Pazartesi','4 Ocak']];
+const HOURS=['13:00','15:00','17:00','19:00','20:30','Sen söyle'];
+const PLANS=[
+  {v:'Suşi akşamı',ico:'🍣',where:'Kaen (Koşuyolu) ya da Orōro (Moda)',when:'her gün, akşam yemeği',off:[]},
+  {v:'Kış festivali + buz pateni',ico:'⛸️',where:'Kalamış BuzzFest: pist, buz kaydırağı, ışıklar',when:'her gün 22:00\'ye kadar; düşersen tutarım',off:[]},
+  {v:'Yılbaşı pazarı',ico:'🎄',where:'Galataport; Kadıköy\'den vapurla karşıya',when:'12:00–22:00, son gün 3 Ocak',off:[MON]},
+  {v:'Kız Kulesi',ico:'🗼',where:'Salacak\'tan tekneyle',when:'gündüz planı, son tekne 17:00',off:[]},
+  {v:'Stand-up ya da tiyatro',ico:'🎭',where:'Kadıköy, Moda Sahnesi',when:'üç akşam da gösteri var',off:[]},
+  {v:'Birlikte atölye',ico:'🎨',where:'Kadıköy: seramik, dokulu tablo ya da kintsugi',when:'Cmt ve Paz öğlen 13:00 gibi',off:[MON]},
+  {v:'Çarşıda lezzet turu',ico:'🌮',where:'Kadıköy çarşı: lahmacun, kokoreç, Moda\'da çikolata',when:'her gün; kokoreç cesaret ister',off:[]},
+  {v:'Pizza + kokteyl',ico:'🍕',where:'Il Pellicano (Kadıköy), sonra Moda\'da kokteyl',when:'her gün, akşam',off:[]},
+  {v:'Boğaz\'da kahvaltı',ico:'🫖',where:'Çengelköy, sonra Kuzguncuk yürüyüşü',when:'gündüz planı',off:[]},
+  {v:'Beni şaşırt',ico:'🎁',where:'Plan bende, sen sadece gel',when:'her gün',off:[]}
+];
+const NO_LABELS=['Hayır','Emin misin?','Gerçekten mi?','Bir daha düşün','Lütfen?','Tatlı ısmarlarım'];
+const DODGE_LABELS=['Yavaşsın','Burada değilim','Iska','Buradayım!','Az kaldı','Yakındı'];
+const HINTS=['','Elin kaymış olmalı.','Mektup biraz bozuldu.','Şair bunu bir hafta çalıştı.','“Hayır” düğmesi özgüvenini kaybediyor.','Son uyarı: düğme kaçmaya hazırlanıyor.'];
+const HINT_DODGE='Peki. Yakalayabilirsen yakala.',HINT_GONE='Görünen o ki tek bir cevap kaldı.';
+const HEARTS=['#d7263d','#ff6b8b','#ff9fb5','#a3172c','#ffd1dc','#e8b85c'];
+const VIEWS=['env','letter','ask','yay','done'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const yes=$('yes'),no=$('no'),ch=$('choices'),hint=$('hint'),status=$('status'),msg=$('msg'),poem=$('poem');
+const st={n:0,noClicks:0,plans:[],days:[],hour:'',msg:'',sent:false};
+let guard=0,cursor=null,poemT=0;
+
+const show=v=>{for(const id of VIEWS)$(id).hidden=id!==v;scrollTo(0,0);};
+const stage=()=>st.n<=SHRINK_STEPS?1:st.n<=SHRINK_STEPS+DODGE_STEPS?2:3;
+const scale=()=>Math.max(NO_MIN,1-st.n*NO_STEP);
+const pickedDays=()=>DAYS.filter(d=>st.days.includes(d[0]));
+const daysLong=()=>pickedDays().map(d=>`${d[1]} ${d[2]}`).join(', ');
+const whenText=()=>[daysLong(),st.hour&&(st.hour==='Sen söyle'?'saati sen söyle':`saat ${st.hour}`)].filter(Boolean).join(' · ');
+
+function render(){
+  yes.style.setProperty('--g',Math.min(st.n,YES_MAX)*YES_GROW);
+  no.style.setProperty('--s',scale());
+  const sg=stage();
+  ch.classList.toggle('loose',sg===2);
+  no.hidden=sg===3;
+  yes.textContent=sg===3?'Evet!':'Evet';
+  if(sg===1){
+    no.textContent=NO_LABELS[Math.min(st.n,NO_LABELS.length-1)];
+    no.style.left=no.style.top='';
+    hint.textContent=HINTS[Math.min(st.n,HINTS.length-1)];
+  }else if(sg===2){
+    no.textContent=DODGE_LABELS[(st.n-SHRINK_STEPS-1)%DODGE_LABELS.length];
+    hint.textContent=HINT_DODGE;
+  }else hint.textContent=HINT_GONE;
+}
+function dodge(){
+  const s=scale(),W=ch.clientWidth,H=ch.clientHeight,bw=no.offsetWidth*s,bh=no.offsetHeight*s;
+  const yx=yes.offsetLeft,yy=yes.offsetTop,yw=yes.offsetWidth,yh=yes.offsetHeight,gap=10;
+  const cx=parseFloat(no.style.left)||0,cy=parseFloat(no.style.top)||0;
+  const box=ch.getBoundingClientRect();
+  const px=cursor?cursor[0]-box.left:-1e4,py=cursor?cursor[1]-box.top:-1e4;
+  let pick=null;
+  for(let i=0;i<TRIES;i++){
+    const x=Math.random()*Math.max(0,W-bw),y=Math.random()*Math.max(0,H-bh);
+    if(x<yx+yw+gap&&x+bw>yx-gap&&y<yy+yh+gap&&y+bh>yy-gap)continue;
+    const nearCursor=px>x-CURSOR_GAP&&px<x+bw+CURSOR_GAP&&py>y-CURSOR_GAP&&py<y+bh+CURSOR_GAP;
+    const far=Math.hypot(x-cx,y-cy)>Math.min(W,H)*.35;
+    if(far&&!nearCursor){pick=[x,y];break;}
+    if(!pick)pick=[x,y];
+  }
+  if(pick){no.style.left=pick[0]+'px';no.style.top=pick[1]+'px';}
+}
+function attempt(){
+  if(stage()===3)return;
+  if(stage()===1&&st.n+1>SHRINK_STEPS){no.style.left=no.offsetLeft+'px';no.style.top=no.offsetTop+'px';}
+  st.n++;render();
+  if(stage()===2)dodge();
+  if(stage()===3)yes.focus();
+}
+
+// One canvas: slow snow all the time, heart bursts on the happy moments.
+const fx=$('fx'),g2=fx.getContext('2d');
+let parts=[],flakes=[];
+function fit(){const r=devicePixelRatio||1;fx.width=innerWidth*r;fx.height=innerHeight*r;g2.setTransform(r,0,0,r,0,0);}
+function heart(p){
+  g2.save();g2.translate(p.x,p.y);g2.rotate(p.r);g2.scale(p.s,p.s);
+  g2.globalAlpha=Math.max(0,1-p.t/LIFE);g2.fillStyle=p.c;
+  g2.beginPath();g2.moveTo(0,5);g2.bezierCurveTo(-12,-3,-7,-13,0,-6);g2.bezierCurveTo(7,-13,12,-3,0,5);g2.fill();
+  g2.restore();
+}
+function tick(){
+  g2.clearRect(0,0,innerWidth,innerHeight);
+  g2.fillStyle='#fff';
+  for(const f of flakes){
+    f.y+=f.v;f.x+=Math.sin(f.y/40+f.p)*.4;
+    if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth;}
+    g2.globalAlpha=f.a;g2.beginPath();g2.arc(f.x,f.y,f.s,0,7);g2.fill();
+  }
+  g2.globalAlpha=1;
+  parts=parts.filter(p=>p.t<LIFE);
+  for(const p of parts){p.t++;p.vy+=GRAVITY;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;heart(p);}
+  requestAnimationFrame(tick);
+}
+function burst(el){
+  if(reduce.matches)return;
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let i=0;i<BURST;i++){
+    const a=Math.random()*Math.PI*2,v=3+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:.9+Math.random()*1.6,c:HEARTS[i%HEARTS.length],t:0});
+  }
+}
+
+function showLetter(){
+  let i=0;
+  poem.classList.remove('all');
+  poem.innerHTML=POEM.map(s=>`<p>${s.map(l=>`<span class="ln" style="--i:${i++}">${l}</span>`).join('')}</p>`).join('');
+  $('toAsk').hidden=true;$('skip').hidden=false;
+  show('letter');
+  clearTimeout(poemT);
+  if(reduce.matches)endPoem();else poemT=setTimeout(endPoem,i*LINE_MS+400);
+}
+function endPoem(){clearTimeout(poemT);poem.classList.add('all');$('toAsk').hidden=false;$('skip').hidden=true;}
+
+function ticket(){
+  $('tPlan').textContent=st.plans.length?st.plans.join(' + '):'Planı seç';
+  $('tWhen').textContent=whenText()||'Günü ve saati seç';
+  const clash=PLANS.filter(p=>st.plans.includes(p.v)).flatMap(p=>pickedDays().filter(d=>p.off.includes(d[0])).map(d=>`${p.v}: ${d[1].toLowerCase()} günü yok`));
+  $('warn').textContent=clash.length?`Küçük not: ${clash.join('; ')}. Sorun değil, o gün başka bir şey yaparız.`:'';
+}
+function showDone(){
+  const d=pickedDays();
+  $('doneSub').textContent=d.length===1?`Cevabın yola çıktı. ${d[0][1]} görüşürüz, ${NAME}!`:'Cevabın yola çıktı. Günü birlikte netleştiririz.';
+  $('doneSum').textContent=`${st.plans.join(' + ')} · ${whenText()}`;
+  $('preview').hidden=Boolean(ENDPOINT);
+  show('done');burst($('doneT'));
+  $('doneT').focus({preventScroll:true});
+}
+const answerText=()=>`Evet! ${st.plans.join(' + ')}. Bana uyan: ${whenText()}.${st.msg?' '+st.msg:''}`;
+async function submit(e){
+  e.preventDefault();
+  const err=!st.plans.length?'Önce ne yapacağımızı seç.':!st.days.length?'En az bir gün işaretle.':!st.hour?'Bir saat seç.':'';
+  if(err){status.textContent=err;return;}
+  const btn=$('send');
+  btn.disabled=true;status.textContent='Gönderiyorum…';$('copy').hidden=true;
+  try{
+    if(ENDPOINT){
+      const body=new URLSearchParams({plan:st.plans.join(' + '),days:whenText(),message:st.msg.slice(0,MSG_MAX),noClicks:String(st.noClicks),name:NAME,website:$('website').value});
+      const r=await fetch(ENDPOINT,{method:'POST',body});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();
+      if(!j.ok)throw new Error('script refused');
+    }
+    st.sent=true;status.textContent='';showDone();
+  }catch(ex){
+    console.error(ex);
+    status.textContent='Gönderemedim. Cevabı kopyalayıp bana mesaj olarak atar mısın?';
+    $('copy').hidden=false;
+  }finally{btn.disabled=false;}
+}
+
+$('plans').innerHTML=PLANS.map((p,i)=>`<input class="opt" type="checkbox" name="plan" id="p${i}" value="${p.v}"><label class="card" for="p${i}"><span class="ico" aria-hidden="true">${p.ico}</span><span><b>${p.v}</b><small>${p.where}<br><em>${p.when}</em></small></span></label>`).join('');
+$('days').innerHTML=DAYS.map((d,i)=>`<input class="opt" type="checkbox" name="day" id="d${i}" value="${d[0]}"><label class="chip" for="d${i}"><b>${d[1]}</b> ${d[2]}</label>`).join('');
+$('hours').innerHTML=HOURS.map((h,i)=>`<input class="opt" type="radio" name="hour" id="h${i}" value="${h}"><label class="chip" for="h${i}">${h}</label>`).join('');
+const checked=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(c=>c.value);
+$('yay').addEventListener('change',()=>{st.plans=checked('plan');st.days=checked('day');st.hour=checked('hour')[0]||'';ticket();status.textContent='';});
+$('open').addEventListener('click',()=>{
+  const env=$('open');
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');burst(env);
+  setTimeout(showLetter,reduce.matches?0:OPEN_MS);
+});
+$('skip').addEventListener('click',endPoem);
+$('toAsk').addEventListener('click',()=>{show('ask');render();$('q').focus({preventScroll:true});});
+yes.addEventListener('click',()=>{st.noClicks=st.n;burst(yes);show('yay');ticket();$('yayT').focus({preventScroll:true});});
+no.addEventListener('click',()=>{if(performance.now()<guard)return;attempt();});
+no.addEventListener('pointerdown',()=>{if(stage()!==2)return;guard=performance.now()+GUARD_MS;attempt();});
+no.addEventListener('pointerenter',e=>{if(stage()===2&&e.pointerType==='mouse')attempt();});
+ch.addEventListener('pointermove',e=>{cursor=[e.clientX,e.clientY];});
+ch.addEventListener('pointerleave',()=>{cursor=null;});
+msg.addEventListener('input',()=>{st.msg=msg.value.slice(0,MSG_MAX);});
+$('yay').addEventListener('submit',submit);
+$('copy').addEventListener('click',async()=>{
+  const txt=answerText();
+  try{await navigator.clipboard.writeText(txt);status.textContent='Kopyalandı. Bana mesaj olarak yapıştır.';}
+  catch(ex){status.textContent=`Şunu kopyala: “${txt}”`;}
+});
+$('again').addEventListener('click',()=>{st.n=0;$('open').classList.remove('open');show('env');});
+addEventListener('resize',fit);
+fit();
+if(!reduce.matches){
+  flakes=Array.from({length:FLAKES},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:.8+Math.random()*2,v:.25+Math.random()*.7,a:.25+Math.random()*.5,p:Math.random()*6}));
+  requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>
