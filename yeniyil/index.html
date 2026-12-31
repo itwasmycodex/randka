@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yeni yıl mektubu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA a sealed New Year letter at midnight: open it, read the wishes, set off fireworks, wish back.
+   COLOUR midnight blue with snow, cream paper, wax red, gold
+   TYPE Caveat (handwriting) + Nunito */
+:root{--bg:#070b24;--bg2:#27307a;--paper:#fffaf3;--ink:#1f1d3a;--soft:#6d6a8c;--edge:#e3dcec;--red:#d7263d;--red2:#a3172c;--gold:#f0c060;--env:#fbe6d8;--env2:#f0cdb9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;background:var(--bg)}
+body{margin:0;min-height:100%;display:grid;place-items:center;padding:28px max(14px,4vw) 160px;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse at 50% 30%,var(--bg2),var(--bg) 75%) fixed}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+main{position:relative;width:min(580px,100%)}
+.envwrap{display:grid;justify-items:center;gap:26px;padding:8vh 0}
+.kick{margin:0;color:#fff3d6;font:700 34px/1.1 Caveat,cursive;text-align:center}
+.tap{margin:0;color:var(--gold);font:800 14px/1 Nunito,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;animation:pulse 1.6s ease-in-out infinite}
+.env{position:relative;width:min(340px,84vw);aspect-ratio:3/2;padding:0;border:0;background:none;cursor:pointer;perspective:900px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));animation:wig 3s ease-in-out infinite}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:8px}
+.env>span{position:absolute;display:block}
+.eback{inset:0;border-radius:8px;background:#e9c3ad}
+.esheet{z-index:1;left:6%;right:6%;top:8%;height:86%;padding:14px 16px;border-radius:4px;background:var(--paper);text-align:left;font:700 26px/1 Caveat,cursive;color:var(--ink);transition:transform 1s .45s cubic-bezier(.2,.8,.2,1)}
+.esheet i{display:block;height:2px;margin-top:14px;border-radius:2px;background:var(--edge)}
+.esheet i:last-child{width:60%}
+.efront{z-index:2;inset:0;border-radius:8px;background:linear-gradient(180deg,var(--env),#f6d9c8);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.eflap{z-index:3;inset:0;border-radius:8px;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;transition:transform .6s ease,z-index 0s .3s}
+.eseal{z-index:4;left:50%;top:57%;width:58px;height:58px;margin:-29px 0 0 -29px;display:grid!important;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0506a,var(--red) 55%,var(--red2));color:#ffe9b8;font:800 15px/1 Nunito,system-ui,sans-serif;box-shadow:0 3px 0 var(--red2),0 0 0 4px rgba(163,23,44,.25);transition:opacity .3s,transform .3s}
+.eto{z-index:3;left:0;right:0;bottom:9%;text-align:center;font:700 34px/1 Caveat,cursive;color:var(--red2)}
+.env.open{animation:none}
+.env.open~.tap{visibility:hidden}
+.env.open .eflap{transform:rotateX(180deg);z-index:0}
+.env.open .eseal{opacity:0;transform:scale(.3)}
+.env.open .esheet{transform:translateY(-64%)}
+@keyframes wig{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-3deg)}93%{transform:rotate(3deg)}97%{transform:rotate(-1.5deg)}}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9) rotate(-1.5deg)}}
+.paper{position:relative;padding:34px 28px 26px;border-radius:6px 6px 12px 12px;background:var(--paper);box-shadow:0 30px 60px -24px rgba(0,0,0,.8);transform:rotate(-.5deg);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.paper::before{content:"";position:absolute;top:-10px;left:50%;width:110px;height:22px;margin-left:-55px;background:rgba(240,192,96,.8);transform:rotate(-2deg)}
+h1{margin:0 0 6px;font:700 clamp(40px,9vw,60px)/1.03 Caveat,cursive;text-wrap:balance}
+h1:focus{outline:none}
+.sub{margin:0;font:600 24px/1.3 Caveat,cursive;color:var(--soft)}
+.poem{font:600 clamp(24px,5.4vw,29px)/1.32 Caveat,cursive}
+.poem p{margin:0 0 16px}
+.ln{display:block;opacity:0;animation:appear .8s both;animation-delay:calc(var(--i)*.7s)}
+.poem.all .ln{animation:none;opacity:1}
+.year{display:block;margin:14px 0 4px;font:800 clamp(64px,19vw,112px)/1 Nunito,system-ui,sans-serif;letter-spacing:.02em;text-align:center;color:transparent;background:linear-gradient(100deg,#b8862b,var(--gold) 35%,#fff1c4 50%,var(--gold) 65%,#b8862b);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 3.5s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+:is(.send,.ghost,.small,textarea):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lbl{display:block;margin:22px 0 8px;font:800 15px/1.3 Nunito,system-ui,sans-serif;color:var(--soft)}
+textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px solid var(--edge);border-radius:10px;background:#fff;color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.send{min-height:48px;padding:14px 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 17px/1 Nunito,system-ui,sans-serif;box-shadow:0 3px 0 var(--red2);cursor:pointer}
+.send:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+.send:disabled{opacity:.6;cursor:progress}
+.ghost{min-height:48px;padding:13px 20px;border:2px solid var(--gold);border-radius:999px;background:#fff8e6;color:#7a5510;font:800 16px/1 Nunito,system-ui,sans-serif;cursor:pointer}
+.out{flex:1 1 14em;font:700 15px/1.4 Nunito,system-ui,sans-serif;color:var(--red2)}
+.small{display:block;min-height:44px;margin-top:8px;padding:10px 0;border:0;background:none;color:var(--soft);font:700 14px Nunito,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.radio{position:fixed;z-index:9;left:50%;bottom:max(8px,env(safe-area-inset-bottom));width:min(420px,calc(100% - 16px));margin-left:calc(min(420px,100% - 16px)/-2);padding:4px 10px 10px;border-radius:14px;background:var(--paper);box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}
+.rtitle{display:flex;align-items:center;gap:6px;min-height:40px;margin:0;font:700 22px/1 Caveat,cursive}
+.rembed{position:relative;height:80px;border-radius:12px;overflow:hidden;background:#282828}
+.rembed iframe{position:relative;z-index:1;display:block;border:0}
+.rfall{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif}
+@media(max-width:520px){.paper{padding:30px 18px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <section class="envwrap" id="env">
+    <p class="kick">Sana bir yeni yıl mektubu var.</p>
+    <button type="button" class="env" id="open" aria-label="Mektubu aç">
+      <span class="eback"></span>
+      <span class="esheet">Cemre,<i></i><i></i><i></i></span>
+      <span class="efront"></span>
+      <span class="eflap"></span>
+      <span class="eto">Cemre'ye</span>
+      <span class="eseal">2027</span>
+    </button>
+    <p class="tap">açmak için dokun</p>
+  </section>
+
+  <section class="paper" id="letter" hidden>
+    <div class="poem" id="poem" tabindex="-1"></div>
+    <div class="row">
+      <button type="button" class="send" id="toWish" hidden>Gece yarısına git</button>
+      <button type="button" class="small" id="skip">hepsini göster</button>
+    </div>
+  </section>
+
+  <form class="paper" id="wish" hidden novalidate>
+    <h1 id="wishT" tabindex="-1">Mutlu yıllar, Cemre!</h1>
+    <span class="year" aria-hidden="true">2027</span>
+    <p class="sub">Bu yılın ilk havai fişekleri senin için. İstediğin kadar at, fatura bende.</p>
+    <div class="row">
+      <button type="button" class="ghost" id="boom">Havai fişek at</button>
+    </div>
+    <label class="lbl" for="msg">Sen de bir dilek yaz, doğrudan bana ulaşır. (isteğe bağlı)</label>
+    <textarea id="msg" rows="2" maxlength="500" placeholder="örn. sana da mutlu yıllar, suşi senden"></textarea>
+    <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row">
+      <button type="submit" class="send" id="send">Dileği gönder</button>
+      <span class="out" id="status" aria-live="polite"></span>
+    </div>
+    <button type="button" class="small" id="again">Mektubu baştan oku</button>
+  </form>
+
+  <section class="radio" aria-label="Müzik">
+    <p class="rtitle"><span aria-hidden="true">🎧</span><span id="rhint">Müzik için oynat tuşuna dokun</span></p>
+    <div class="rembed"><div id="spot"></div><a class="rfall" href="https://open.spotify.com/track/5BiYg12l7EpFZtrvWZpkT0" target="_blank" rel="noopener">Spotify'da dinle</a></div>
+  </section>
+</main>
+<script>
+{
+// Apps Script web app URL (ends in /exec). Empty = preview mode, nothing is sent.
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwo6hYaV8cHo6SHlVyKYx7NwiKXapoPK0hjrCfFo9KQHMVmi11M1TczNcdTAu5nJNQ/exec';
+const NAME='Cemre';
+const $=id=>document.getElementById(id);
+const BURST=70,LIFE=110,GRAVITY=.06,DRAG=.975,MSG_MAX=500;
+const OPEN_MS=1900,LINE_MS=700,FLAKES=46,SHOW_BURSTS=7,SHOW_GAP_MS=420;
+const POEM=[
+  ['Cemre,'],
+  ['Yeni yıl mesajları hep aynıdır:','“sağlık, mutluluk, başarı…”','kopyala, yapıştır, herkese gönder.','Bu öyle değil. Bunun tek alıcısı var.'],
+  ['2026’dan aklımda kalanlar kısa bir liste:','birkaç toplantı, bolca kahve,','bir de “Hayır”a on iki kere basıp','sonunda “Evet” diyen biri.','(Listenin en iyi maddesi bu.)'],
+  ['2027 için sana dileklerim:','vapurda hep cam kenarı,','çayın hep tavşan kanı,','saçının hep istediğin gibi durduğu sabahlar,','şarjın hiç yüzde beşe düşmediği akşamlar.'],
+  ['Bir de bolca kahkaha diliyorum.','Bir kısmına ben sebep olursam','yılı başarılı sayacağım.'],
+  ['Gece yarısı herkes bir dilek tutar.','Benimki belli ama söylersem çıkmazmış.','Küçük bir ipucu: adı bahar müjdesi,','cumartesi de suşi yiyor.'],
+  ['Mutlu yıllar, Cemre.','2027 sana çok yakışacak.','(Sen ona daha çok.)']
+];
+const COLORS=['#f0c060','#ff6b8b','#7fd4ff','#fff1c4','#b79bff','#7dffb2','#ff9f5a'];
+const VIEWS=['env','letter','wish'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const status=$('status'),msg=$('msg'),poem=$('poem');
+let poemT=0;
+
+const show=v=>{for(const id of VIEWS)$(id).hidden=id!==v;scrollTo(0,0);};
+
+// One canvas: slow snow all the time, fireworks on the happy moments.
+const fx=$('fx'),g2=fx.getContext('2d');
+let parts=[],flakes=[];
+function fit(){const r=devicePixelRatio||1;fx.width=innerWidth*r;fx.height=innerHeight*r;g2.setTransform(r,0,0,r,0,0);}
+function tick(){
+  g2.clearRect(0,0,innerWidth,innerHeight);
+  g2.fillStyle='#fff';
+  for(const f of flakes){
+    f.y+=f.v;f.x+=Math.sin(f.y/40+f.p)*.4;
+    if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth;}
+    g2.globalAlpha=f.a;g2.beginPath();g2.arc(f.x,f.y,f.s,0,7);g2.fill();
+  }
+  parts=parts.filter(p=>p.t<LIFE);
+  for(const p of parts){
+    p.t++;p.vy+=GRAVITY;p.vx*=DRAG;p.vy*=DRAG;p.x+=p.vx;p.y+=p.vy;
+    g2.globalAlpha=Math.max(0,1-p.t/LIFE);g2.fillStyle=p.c;
+    g2.beginPath();g2.arc(p.x,p.y,p.s,0,7);g2.fill();
+  }
+  g2.globalAlpha=1;
+  requestAnimationFrame(tick);
+}
+function firework(x,y){
+  if(reduce.matches)return;
+  const c=COLORS[Math.floor(Math.random()*COLORS.length)];
+  for(let i=0;i<BURST;i++){
+    const a=Math.random()*Math.PI*2,v=1.5+Math.random()*6.5;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:1.2+Math.random()*1.8,c:i%5?c:'#fff',t:0});
+  }
+}
+const randomFirework=()=>firework(innerWidth*(.12+Math.random()*.76),innerHeight*(.1+Math.random()*.45));
+function fireShow(n){for(let i=0;i<n;i++)setTimeout(randomFirework,i*SHOW_GAP_MS);}
+
+function showLetter(){
+  let i=0;
+  poem.classList.remove('all');
+  poem.innerHTML=POEM.map(s=>`<p>${s.map(l=>`<span class="ln" style="--i:${i++}">${l}</span>`).join('')}</p>`).join('');
+  $('toWish').hidden=true;$('skip').hidden=false;
+  show('letter');
+  clearTimeout(poemT);
+  if(reduce.matches)endPoem();else poemT=setTimeout(endPoem,i*LINE_MS+400);
+}
+function endPoem(){clearTimeout(poemT);poem.classList.add('all');$('toWish').hidden=false;$('skip').hidden=true;}
+
+async function submit(e){
+  e.preventDefault();
+  const text=msg.value.trim().slice(0,MSG_MAX);
+  if(!text){status.textContent='Önce bir şeyler yaz, boş dilek tutmuyor.';return;}
+  const btn=$('send');
+  btn.disabled=true;status.textContent='Gönderiyorum…';
+  try{
+    if(ENDPOINT){
+      const body=new URLSearchParams({plan:'Yeni yıl mektubuna cevap',days:'(yeni yıl mektubu)',message:text,noClicks:'0',name:NAME,website:$('website').value});
+      const r=await fetch(ENDPOINT,{method:'POST',body});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json();
+      if(!j.ok)throw new Error('script refused');
+    }
+    status.textContent=ENDPOINT?'Dileğin ulaştı. Şimdiden kabul.':'Önizleme: e-posta gönderilmedi.';
+    fireShow(SHOW_BURSTS);
+  }catch(ex){
+    console.error(ex);
+    status.textContent='Gönderemedim. Bana mesaj olarak yazar mısın?';
+  }finally{btn.disabled=false;}
+}
+
+$('open').addEventListener('click',()=>{
+  const env=$('open');
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');
+  const r=env.getBoundingClientRect();firework(r.left+r.width/2,r.top+r.height/2);
+  if(spot)spot.play(); // inside her tap, so the browser allows sound
+  setTimeout(showLetter,reduce.matches?0:OPEN_MS);
+});
+$('skip').addEventListener('click',endPoem);
+$('toWish').addEventListener('click',()=>{show('wish');fireShow(SHOW_BURSTS);$('wishT').focus({preventScroll:true});});
+$('boom').addEventListener('click',()=>fireShow(3));
+$('wish').addEventListener('submit',submit);
+$('again').addEventListener('click',()=>{$('open').classList.remove('open');show('env');});
+addEventListener('resize',fit);
+// Her song (Synapson - Fireball feat. Broken Back) in Spotify's compact embed; ~30 s preview if she is not logged in.
+const TRACK='5BiYg12l7EpFZtrvWZpkT0';
+let spot=null;
+window.onSpotifyIframeApiReady=api=>{
+  api.createController($('spot'),{uri:`spotify:track:${TRACK}`,width:'100%',height:'80'},c=>{
+    spot=c;
+    // Phones only start sound from a tap inside Spotify's own frame, so the label asks for that tap.
+    c.addListener('playback_update',e=>{$('rhint').textContent=e.data.isPaused?'Müzik için oynat tuşuna dokun':'Şimdi çalıyor: bizim şarkı';});
+  });
+};
+const spotScript=document.createElement('script');
+spotScript.src='https://open.spotify.com/embed/iframe-api/v1';spotScript.async=true;
+document.head.appendChild(spotScript);
+fit();
+if(!reduce.matches){
+  flakes=Array.from({length:FLAKES},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:.8+Math.random()*2,v:.25+Math.random()*.7,a:.25+Math.random()*.5,p:Math.random()*6}));
+  requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>
