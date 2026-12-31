@@ -116,7 +116,7 @@ textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px s
 
   <section class="radio" aria-label="Müzik">
     <p class="rtitle"><span aria-hidden="true">🎧</span><span id="rhint">Müzik için oynat tuşuna dokun</span></p>
-    <div class="rembed"><div id="spot"></div><a class="rfall" href="https://open.spotify.com/track/5BiYg12l7EpFZtrvWZpkT0" target="_blank" rel="noopener">Spotify'da dinle</a></div>
+    <div class="rembed"><div id="spot"></div><a class="rfall" href="https://open.spotify.com/track/11G4sluzxB6UVKyKte3OgV" target="_blank" rel="noopener">Spotify'da dinle</a></div>
   </section>
 </main>
 <script>
@@ -223,14 +223,14 @@ $('boom').addEventListener('click',()=>fireShow(3));
 $('wish').addEventListener('submit',submit);
 $('again').addEventListener('click',()=>{$('open').classList.remove('open');show('env');});
 addEventListener('resize',fit);
-// Her song (Synapson - Fireball feat. Broken Back) in Spotify's compact embed; ~30 s preview if she is not logged in.
-const TRACK='5BiYg12l7EpFZtrvWZpkT0';
+// ABBA - Happy New Year in Spotify's compact embed; ~30 s preview if she is not logged in.
+const TRACK='11G4sluzxB6UVKyKte3OgV';
 let spot=null;
 window.onSpotifyIframeApiReady=api=>{
   api.createController($('spot'),{uri:`spotify:track:${TRACK}`,width:'100%',height:'80'},c=>{
     spot=c;
     // Phones only start sound from a tap inside Spotify's own frame, so the label asks for that tap.
-    c.addListener('playback_update',e=>{$('rhint').textContent=e.data.isPaused?'Müzik için oynat tuşuna dokun':'Şimdi çalıyor: bizim şarkı';});
+    c.addListener('playback_update',e=>{$('rhint').textContent=e.data.isPaused?'Müzik için oynat tuşuna dokun':'Şimdi çalıyor: yeni yıl şarkısı';});
   });
 };
 const spotScript=document.createElement('script');
