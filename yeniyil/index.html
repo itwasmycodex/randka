@@ -67,7 +67,7 @@ textarea{display:block;width:100%;min-height:64px;padding:10px 12px;border:2px s
 .radio{position:fixed;z-index:9;left:50%;bottom:max(8px,env(safe-area-inset-bottom));width:min(420px,calc(100% - 16px));margin-left:calc(min(420px,100% - 16px)/-2);padding:4px 10px 10px;border-radius:14px;background:var(--paper);box-shadow:0 14px 30px -18px rgba(0,0,0,.7)}
 .rtitle{display:flex;align-items:center;gap:6px;min-height:40px;margin:0;font:700 22px/1 Caveat,cursive}
 .rembed{position:relative;height:80px;border-radius:12px;overflow:hidden;background:#282828}
-.rembed iframe{position:relative;z-index:1;display:block;border:0}
+.rembed #spot{position:relative;z-index:1}.rembed iframe{display:block;border:0}
 .rfall{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 15px/1 Nunito,system-ui,sans-serif}
 @media(max-width:520px){.paper{padding:30px 18px 22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{opacity:1}}
@@ -126,7 +126,7 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbwo6hYaV8cHo6SHlVyKYx7Nw
 const NAME='Cemre';
 const $=id=>document.getElementById(id);
 const BURST=70,LIFE=110,GRAVITY=.06,DRAG=.975,MSG_MAX=500;
-const OPEN_MS=1900,LINE_MS=700,FLAKES=46,SHOW_BURSTS=7,SHOW_GAP_MS=420;
+const OPEN_MS=1900,LINE_MS=700,FLAKES=46,SHOW_BURSTS=7,SHOW_GAP_MS=420,SPOT_READY_MS=6000,SPOT_MAX_TRIES=8;
 const POEM=[
   ['Cemre,'],
   ['Yeni yıl mesajları hep aynıdır:','“sağlık, mutluluk, başarı…”','kopyala, yapıştır, herkese gönder.','Bu öyle değil. Bunun tek alıcısı var.'],
@@ -225,14 +225,21 @@ $('again').addEventListener('click',()=>{$('open').classList.remove('open');show
 addEventListener('resize',fit);
 // ABBA - Happy New Year in Spotify's compact embed; ~30 s preview if she is not logged in.
 const TRACK='1cYEAbIZAHq8eIbyrfIQDP';
-let spot=null;
-window.onSpotifyIframeApiReady=api=>{
-  api.createController($('spot'),{uri:`spotify:track:${TRACK}`,width:'100%',height:'80'},c=>{
+let spot=null,spotTries=0;
+// Spotify's player sometimes answers 504; if it has not reported ready in time, drop it and load a fresh one.
+function mountSpot(api){
+  const el=document.createElement('div');
+  $('spot').replaceChildren(el);
+  spotTries++;
+  api.createController(el,{uri:`spotify:track:${TRACK}`,width:'100%',height:'80'},c=>{
     spot=c;
+    const retry=setTimeout(()=>{if(spotTries<SPOT_MAX_TRIES){c.destroy();mountSpot(api);}},SPOT_READY_MS);
+    c.addListener('ready',()=>{clearTimeout(retry);$('spot').dataset.ready=spotTries;});
     // Phones only start sound from a tap inside Spotify's own frame, so the label asks for that tap.
     c.addListener('playback_update',e=>{$('rhint').textContent=e.data.isPaused?'Müzik için oynat tuşuna dokun':'Şimdi çalıyor: yeni yıl şarkısı';});
   });
-};
+}
+window.onSpotifyIframeApiReady=mountSpot;
 const spotScript=document.createElement('script');
 spotScript.src='https://open.spotify.com/embed/iframe-api/v1';spotScript.async=true;
 document.head.appendChild(spotScript);
